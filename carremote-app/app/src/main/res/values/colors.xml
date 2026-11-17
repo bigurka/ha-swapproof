@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema chiaro: sfondo bianco, icone nere -->
+    <color name="bg">#FFFFFFFF</color>
+    <color name="tile">#FFF2F3F5</color>
+    <color name="tile_border">#FFD9DCE1</color>
+    <color name="ink">#FF000000</color>
+    <color name="muted">#FF6B7280</color>
+    <color name="ok">#FF1B8A4B</color>
+    <color name="error">#FFC62828</color>
+</resources>
