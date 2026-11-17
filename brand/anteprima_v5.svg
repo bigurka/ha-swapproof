@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="1320" height="510" font-family="Segoe UI, Arial, sans-serif">
+<rect width="880" height="340" fill="#f4f5f7"/>
+<g transform="translate(30,30) scale(1.5)">
+  
+  <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+  <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#ffffff"/>
+  <path d="M80 56 V126" fill="none" stroke="#0b3d7a" stroke-width="7" stroke-linecap="round"/>
+  <g fill="none" stroke="#0b3d7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77 100 H68 L58 92"/>
+    <path d="M77 110 H62 L52 100"/>
+    <path d="M77 120 H54 L46 112"/>
+  </g>
+  <circle cx="46" cy="112" r="3.2" fill="#0b3d7a"/>
+  <circle cx="46" cy="90" r="10" fill="#0ea5e9"/>
+  <path d="M84 98 L106 80" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="butt"/>
+  <path d="M84 98 L106 80" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="butt"/>
+  <circle cx="114" cy="74" r="10" fill="#ffffff" stroke="#ea580c" stroke-width="3.5"/>
+  <rect x="64" y="32" width="32" height="26" rx="6" fill="#0b3d7a"/>
+  <rect x="68" y="36" width="24" height="6" rx="2" fill="#ffffff"/>
+  <rect x="68" y="45" width="11" height="9" rx="2" fill="#ffffff"/>
+  <rect x="81" y="45" width="11" height="9" rx="2" fill="#0ea5e9"/>
+</g>
+
+<text x="30" y="296" font-size="16" font-weight="600" fill="#1b1f24">v5: albero HA con tre significati</text>
+<text x="30" y="316" font-size="13" fill="#5b6470">Forma dell'albero: tronco, nodo in alto, nodo a sinistra basso, nodo a destra alto.</text>
+<g transform="translate(300,30) scale(0.4)">
+  
+  <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+  <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#ffffff"/>
+  <path d="M80 56 V126" fill="none" stroke="#0b3d7a" stroke-width="7" stroke-linecap="round"/>
+  <g fill="none" stroke="#0b3d7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77 100 H68 L58 92"/>
+    <path d="M77 110 H62 L52 100"/>
+    <path d="M77 120 H54 L46 112"/>
+  </g>
+  <circle cx="46" cy="112" r="3.2" fill="#0b3d7a"/>
+  <circle cx="46" cy="90" r="10" fill="#0ea5e9"/>
+  <path d="M84 98 L106 80" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="butt"/>
+  <path d="M84 98 L106 80" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="butt"/>
+  <circle cx="114" cy="74" r="10" fill="#ffffff" stroke="#ea580c" stroke-width="3.5"/>
+  <rect x="64" y="32" width="32" height="26" rx="6" fill="#0b3d7a"/>
+  <rect x="68" y="36" width="24" height="6" rx="2" fill="#ffffff"/>
+  <rect x="68" y="45" width="11" height="9" rx="2" fill="#ffffff"/>
+  <rect x="81" y="45" width="11" height="9" rx="2" fill="#0ea5e9"/>
+</g>
+
+<text x="332" y="108" text-anchor="middle" font-size="12" fill="#5b6470">64 px</text>
+<g transform="translate(390,30) scale(0.2)">
+  
+  <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+  <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#ffffff"/>
+  <path d="M80 56 V126" fill="none" stroke="#0b3d7a" stroke-width="7" stroke-linecap="round"/>
+  <g fill="none" stroke="#0b3d7a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77 100 H68 L58 92"/>
+    <path d="M77 120 H54 L46 112"/>
+  </g>
+  <circle cx="46" cy="112" r="3.2" fill="#0b3d7a"/>
+  <circle cx="46" cy="90" r="10" fill="#0ea5e9"/>
+  <path d="M84 98 L106 80" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="butt"/>
+  <path d="M84 98 L106 80" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="butt"/>
+  <circle cx="114" cy="74" r="10" fill="#ffffff" stroke="#ea580c" stroke-width="3.5"/>
+  <rect x="64" y="32" width="32" height="26" rx="6" fill="#0b3d7a"/>
+  <rect x="68" y="45" width="11" height="9" rx="2" fill="#ffffff"/>
+  <rect x="81" y="45" width="11" height="9" rx="2" fill="#0ea5e9"/>
+</g>
+
+<text x="406" y="108" text-anchor="middle" font-size="12" fill="#5b6470">32 px</text>
+<rect x="300" y="125" width="230" height="75" rx="12" fill="#1b1f24"/>
+<g transform="translate(316,140) scale(0.3)">
+  
+  <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+  <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#ffffff"/>
+  <path d="M80 56 V126" fill="none" stroke="#0b3d7a" stroke-width="7" stroke-linecap="round"/>
+  <g fill="none" stroke="#0b3d7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77 100 H68 L58 92"/>
+    <path d="M77 110 H62 L52 100"/>
+    <path d="M77 120 H54 L46 112"/>
+  </g>
+  <circle cx="46" cy="112" r="3.2" fill="#0b3d7a"/>
+  <circle cx="46" cy="90" r="10" fill="#0ea5e9"/>
+  <path d="M84 98 L106 80" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="butt"/>
+  <path d="M84 98 L106 80" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="butt"/>
+  <circle cx="114" cy="74" r="10" fill="#ffffff" stroke="#ea580c" stroke-width="3.5"/>
+  <rect x="64" y="32" width="32" height="26" rx="6" fill="#0b3d7a"/>
+  <rect x="68" y="36" width="24" height="6" rx="2" fill="#ffffff"/>
+  <rect x="68" y="45" width="11" height="9" rx="2" fill="#ffffff"/>
+  <rect x="81" y="45" width="11" height="9" rx="2" fill="#0ea5e9"/>
+</g>
+
+<text x="372" y="162" font-size="14" fill="#e6e6e6">SwapProof</text>
+<text x="372" y="180" font-size="11" fill="#9aa3ad">Swap the hardware.</text>
+<circle cx="590" cy="60" r="10" fill="#0b3d7a"/>
+<text x="612" y="65" font-size="15" fill="#1b1f24">Al centro: dashboard</text>
+<text x="612" y="83" font-size="12" fill="#5b6470">il riquadro con le schede, la tua vista</text>
+<circle cx="590" cy="118" r="10" fill="#0ea5e9"/>
+<text x="612" y="123" font-size="15" fill="#1b1f24">A sinistra: piste elettroniche</text>
+<text x="612" y="141" font-size="12" fill="#5b6470">l'hardware, il circuito che si cambia</text>
+<circle cx="590" cy="176" r="9" fill="#fff" stroke="#ea580c" stroke-width="3.5"/>
+<text x="612" y="181" font-size="15" fill="#1b1f24">A destra: solo contorno</text>
+<text x="612" y="199" font-size="12" fill="#5b6470">il dispositivo astratto, vuoto e stabile</text>
+</svg>

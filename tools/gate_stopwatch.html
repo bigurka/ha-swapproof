@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate stopwatch</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#ffffff; --text:#1b1f24; --muted:#5b6470; --accent:#0a468a; --ok:#15803d; --warn:#b45309; --line:#d9dde3; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14181d; --card:#1f252c; --text:#e8eaed; --muted:#9aa3ad; --accent:#5aa9f0; --ok:#4ade80; --warn:#fbbf24; --line:#323a43; } }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:520px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; font-weight:600; }
+  p.sub { margin:0 0 16px; color:var(--muted); font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; }
+  .tabs button { flex:1; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:15px; }
+  .tabs button.on { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  .clock { font-size:56px; font-variant-numeric:tabular-nums; text-align:center; margin:4px 0 12px; }
+  .step { font-size:15px; color:var(--muted); text-align:center; min-height:22px; margin-bottom:12px; }
+  button.big { width:100%; padding:20px 12px; font-size:19px; font-weight:600; border-radius:12px; border:0; background:var(--accent); color:#fff; }
+  button.big:active { filter:brightness(.9); }
+  button.small { padding:10px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:14px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td { padding:6px 0; border-bottom:1px solid var(--line); }
+  td:last-child { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  pre { white-space:pre-wrap; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; font-size:14px; margin:8px 0; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .note { font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gate stopwatch</h1>
+  <p class="sub">Measure the times while the gate moves. One tap per event.</p>
+
+  <div class="tabs">
+    <button id="tab-gate" class="on">Gate</button>
+    <button id="tab-partial">Pedestrian</button>
+    <button id="tab-door">Garage door</button>
+  </div>
+
+  <div class="card">
+    <div class="clock" id="clock">0.0 s</div>
+    <div class="step" id="step"></div>
+    <button class="big" id="go"></button>
+    <div class="row" style="margin-top:12px">
+      <button class="small" id="undo">Undo last</button>
+      <button class="small" id="reset">Start over</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <table id="results"></table>
+    <pre id="summary"></pre>
+    <div class="row">
+      <button class="small" id="copy">Copy the summary</button>
+    </div>
+    <p class="note">Measurements stay saved on this phone. Paste the summary where you need it, or enter the times in the device settings.</p>
+  </div>
+</main>
+
+<script>
+  const FLOWS = {
+    gate: {
+      name: 'Gate',
+      steps: [
+        { key: 'impulso', label: 'Tap as soon as you give the pulse', button: 'Pulse given', measure: false },
+        { key: 'apertura', label: 'Opening…', button: 'Fully open', result: 'Time to open' },
+        { key: 'inizioChiusura', label: 'Open, waiting…', button: 'Starts closing', result: 'Pause while open' },
+        { key: 'chiuso', label: 'Closing…', button: 'Fully closed', result: 'Time to close' }
+      ]
+    },
+    partial: {
+      name: 'Pedestrian',
+      steps: [
+        { key: 'impulso', label: 'Tap as soon as you give the pedestrian pulse', button: 'Pulse given', measure: false },
+        { key: 'apertura', label: 'Opening partially…', button: 'Stopped open', result: 'Partial opening time' },
+        { key: 'inizioChiusura', label: 'Open, waiting…', button: 'Starts closing', result: 'Pause while open' },
+        { key: 'chiuso', label: 'Closing…', button: 'Fully closed', result: 'Closing after pedestrian' }
+      ]
+    },
+    door: {
+      name: 'Garage door',
+      steps: [
+        { key: 'impulso', label: 'Tap as soon as you give the opening pulse', button: 'Pulse given', measure: false },
+        { key: 'apertura', label: 'Opening…', button: 'Fully open', result: 'Time to open' },
+        { key: 'impulsoChiudi', label: 'Open: tap when you give the closing pulse', button: 'Closing pulse given', result: 'Time left open' },
+        { key: 'chiuso', label: 'Closing…', button: 'Fully closed', result: 'Time to close' }
+      ]
+    }
+  };
+
+  let mode = 'gate';
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem('gate_stopwatch') || '{}'); } catch (e) { store = {}; }
+  const data = (m) => (store[m] = store[m] || { marks: [] });
+  const save = () => { try { localStorage.setItem('gate_stopwatch', JSON.stringify(store)); } catch (e) {} };
+  const fmt = (s) => s.toFixed(1) + ' s';
+
+  function render() {
+    const flow = FLOWS[mode], d = data(mode), n = d.marks.length;
+    document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.id === 'tab-' + mode));
+    const go = document.getElementById('go'), step = document.getElementById('step');
+    if (n >= flow.steps.length) { go.textContent = 'Done: start over'; step.textContent = 'Measurement complete.'; }
+    else { go.textContent = flow.steps[n].button; step.textContent = flow.steps[n].label; }
+    const rows = [];
+    for (let i = 1; i < n; i++) rows.push([flow.steps[i].result, (d.marks[i] - d.marks[i - 1]) / 1000]);
+    document.getElementById('results').innerHTML = rows.length
+      ? rows.map((r) => '<tr><td>' + r[0] + '</td><td>' + fmt(r[1]) + '</td></tr>').join('')
+      : '<tr><td class="note">No measurement yet.</td><td></td></tr>';
+    document.getElementById('summary').textContent = flow.name + ': ' + (rows.length ? rows.map((r) => r[0].toLowerCase() + ' ' + fmt(r[1])).join(', ') : 'no measurement');
+    tick();
+  }
+
+  function tick() {
+    const d = data(mode), n = d.marks.length;
+    const running = n > 0 && n < FLOWS[mode].steps.length;
+    document.getElementById('clock').textContent = running ? fmt((Date.now() - d.marks[n - 1]) / 1000) : (n ? '—' : '0.0 s');
+  }
+  setInterval(tick, 100);
+
+  document.getElementById('go').addEventListener('click', () => {
+    const d = data(mode);
+    if (d.marks.length >= FLOWS[mode].steps.length) d.marks = [];
+    else d.marks.push(Date.now());
+    save(); render();
+  });
+  document.getElementById('undo').addEventListener('click', () => { data(mode).marks.pop(); save(); render(); });
+  document.getElementById('reset').addEventListener('click', () => { data(mode).marks = []; save(); render(); });
+  document.getElementById('copy').addEventListener('click', () => {
+    const text = document.getElementById('summary').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(text);
+  });
+  ['gate', 'partial', 'door'].forEach((m) => document.getElementById('tab-' + m).addEventListener('click', () => { mode = m; render(); }));
+  render();
+</script>
+</body>
+</html>

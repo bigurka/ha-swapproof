@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# App Android (carremote-app)
+carremote-app/.gradle/
+carremote-app/.kotlin/
+carremote-app/build/
+carremote-app/app/build/
+carremote-app/local.properties
+carremote-app/dist/
+.idea/
+*.iml
+*.apk

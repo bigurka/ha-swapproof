@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="512" height="512">
+  <title>SwapProof</title>
+  <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+  <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#ffffff"/>
+  <path d="M53.7 76.4 A28 28 0 0 1 106.3 76.4" fill="none" stroke="#0b5cad" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="109,83.9 112.4,74.2 100.2,78.6" fill="#0b5cad" stroke="#0b5cad" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M106.3 95.6 A28 28 0 0 1 53.7 95.6" fill="none" stroke="#0b5cad" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="51,88.1 47.6,97.8 59.8,93.4" fill="#0b5cad" stroke="#0b5cad" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="74" y="73" width="4" height="10" rx="2" fill="#0b5cad"/>
+  <rect x="82" y="73" width="4" height="10" rx="2" fill="#0b5cad"/>
+  <rect x="70" y="82" width="20" height="14" rx="5" fill="#0b5cad"/>
+</svg>

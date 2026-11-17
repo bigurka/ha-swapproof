@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="1440" height="840" font-family="Segoe UI, Arial, sans-serif">
+<rect width="960" height="560" fill="#f4f5f7"/>
+<g transform="translate(30,30) scale(1.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <circle cx="80" cy="53" r="15" fill="#0b3d7a"/>
+  <rect x="70.5" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="54" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="54" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<text x="130" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#1b1f24">Attuale (v15)</text>
+<g transform="translate(235,40) scale(0.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <circle cx="80" cy="53" r="15" fill="#0b3d7a"/>
+  <rect x="70.5" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="54" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="54" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<g transform="translate(280,40) scale(0.2)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <circle cx="80" cy="53" r="15" fill="#0b3d7a"/>
+  <rect x="70.5" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="54" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="54" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<g transform="translate(340,30) scale(1.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <path d="M80 35 L97 41.5 V54 C97 65 89.5 71 80 75 C70.5 71 63 65 63 54 V41.5 Z" fill="#0b3d7a"/><path d="M72 54 L78 60 L89 47" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="440" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#1b1f24">A. Scudo nel nodo alto</text>
+<g transform="translate(545,40) scale(0.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <path d="M80 35 L97 41.5 V54 C97 65 89.5 71 80 75 C70.5 71 63 65 63 54 V41.5 Z" fill="#0b3d7a"/><path d="M72 54 L78 60 L89 47" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(590,40) scale(0.2)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <path d="M80 35 L97 41.5 V54 C97 65 89.5 71 80 75 C70.5 71 63 65 63 54 V41.5 Z" fill="#0b3d7a"/><path d="M72 54 L78 60 L89 47" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(650,30) scale(1.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <path d="M134.5 45.5 L139 50 L147 40.5" fill="none" stroke="#f97316" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="53" r="15" fill="#0b3d7a"/>
+  <rect x="70.5" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="54" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="54" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<text x="750" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#1b1f24">B. Spunta nel nodo arancio</text>
+<g transform="translate(855,40) scale(0.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <path d="M134.5 45.5 L139 50 L147 40.5" fill="none" stroke="#f97316" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="53" r="15" fill="#0b3d7a"/>
+  <rect x="70.5" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="54" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="54" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<g transform="translate(900,40) scale(0.2)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <path d="M134.5 45.5 L139 50 L147 40.5" fill="none" stroke="#f97316" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="53" r="15" fill="#0b3d7a"/>
+  <rect x="70.5" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="54" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="54" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<g transform="translate(30,300) scale(1.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 24 L120 46 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 45 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <circle cx="80" cy="45" r="15" fill="#0b3d7a"/>
+  <rect x="70.5" y="35.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="35.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="46.0" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="46.0" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<text x="130" y="522" text-anchor="middle" font-size="14" font-weight="600" fill="#1b1f24">C. Dashboard su, tetto basso</text>
+<g transform="translate(235,310) scale(0.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 24 L120 46 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 45 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <circle cx="80" cy="45" r="15" fill="#0b3d7a"/>
+  <rect x="70.5" y="35.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="35.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="46.0" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="46.0" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<g transform="translate(280,310) scale(0.2)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 24 L120 46 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 45 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <circle cx="80" cy="45" r="15" fill="#0b3d7a"/>
+  <rect x="70.5" y="35.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="35.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="46.0" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="46.0" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<g transform="translate(340,300) scale(1.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="12" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="5.5" stroke-linecap="round"/>
+  
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 122.43 24.32" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round"/>
+  <polygon points="132.64,33.86 127.58,17.56 117.28,31.08" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 37.57 135.68" fill="none" stroke="#f97316" stroke-width="6.5" stroke-linecap="round"/>
+  <polygon points="27.36,126.14 32.42,142.44 42.72,128.92" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="15.5" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.25" fill="#ffedd5" stroke="#f97316" stroke-width="5.5"/>
+  <circle cx="80" cy="53" r="17" fill="#0b3d7a"/>
+  <rect x="70.5" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="54" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="54" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<text x="440" y="522" text-anchor="middle" font-size="14" font-weight="600" fill="#1b1f24">D. Piccola senza piste</text>
+<g transform="translate(545,310) scale(0.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="12" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="5.5" stroke-linecap="round"/>
+  
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 122.43 24.32" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round"/>
+  <polygon points="132.64,33.86 127.58,17.56 117.28,31.08" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 37.57 135.68" fill="none" stroke="#f97316" stroke-width="6.5" stroke-linecap="round"/>
+  <polygon points="27.36,126.14 32.42,142.44 42.72,128.92" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="15.5" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.25" fill="#ffedd5" stroke="#f97316" stroke-width="5.5"/>
+  <circle cx="80" cy="53" r="17" fill="#0b3d7a"/>
+  <rect x="70.5" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="54" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="54" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<g transform="translate(590,310) scale(0.2)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 18 L120 44 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="12" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="5.5" stroke-linecap="round"/>
+  
+  <path d="M80 53 V118" fill="none" stroke="#0b3d7a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 122.43 24.32" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round"/>
+  <polygon points="132.64,33.86 127.58,17.56 117.28,31.08" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 37.57 135.68" fill="none" stroke="#f97316" stroke-width="6.5" stroke-linecap="round"/>
+  <polygon points="27.36,126.14 32.42,142.44 42.72,128.92" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="15.5" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.25" fill="#ffedd5" stroke="#f97316" stroke-width="5.5"/>
+  <circle cx="80" cy="53" r="17" fill="#0b3d7a"/>
+  <rect x="70.5" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+  <rect x="81" y="43.5" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="70.5" y="54" width="8.5" height="8.5" rx="2.2" fill="#38bdf8"/>
+  <rect x="81" y="54" width="8.5" height="8.5" rx="2.2" fill="#ffffff"/>
+</g>
+<g transform="translate(650,300) scale(1.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 24 L120 46 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 47 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <path d="M80 35 L97 41.5 V54 C97 65 89.5 71 80 75 C70.5 71 63 65 63 54 V41.5 Z" fill="#0b3d7a"/><path d="M72 54 L78 60 L89 47" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="750" y="522" text-anchor="middle" font-size="14" font-weight="600" fill="#1b1f24">E. Scudo + tetto basso</text>
+<g transform="translate(855,310) scale(0.25)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 24 L120 46 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 47 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <path d="M80 35 L97 41.5 V54 C97 65 89.5 71 80 75 C70.5 71 63 65 63 54 V41.5 Z" fill="#0b3d7a"/><path d="M72 54 L78 60 L89 47" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(900,310) scale(0.2)">
+  
+  <rect width="160" height="160" rx="32" fill="#0a468a"/>
+  <path d="M80 24 L120 46 V125 H40 V44 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#f97316" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M83 90 L140.62 45.00" fill="none" stroke="#ffedd5" stroke-width="4.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M80 96 H64 L54 106 H30"/><path d="M80 106 H60 L52 114 H30"/><path d="M80 116 H56 L50 122 H30"/></g>
+  <path d="M80 47 V118" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M16.56 109.58 A70 70 0 0 1 124.58 26.04" fill="none" stroke="#38bdf8" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="133.14,34.43 129.04,20.64 120.13,31.43" fill="#38bdf8"/>
+  <path d="M143.44 50.42 A70 70 0 0 1 35.42 133.96" fill="none" stroke="#f97316" stroke-width="4.6" stroke-linecap="round"/>
+  <polygon points="26.86,125.57 30.96,139.36 39.87,128.57" fill="#f97316"/>
+  <circle cx="19.38" cy="115.00" r="13.25" fill="#38bdf8"/>
+  <circle cx="140.62" cy="45.00" r="11.00" fill="#ffedd5" stroke="#f97316" stroke-width="4.5"/>
+  <path d="M80 35 L97 41.5 V54 C97 65 89.5 71 80 75 C70.5 71 63 65 63 54 V41.5 Z" fill="#0b3d7a"/><path d="M72 54 L78 60 L89 47" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="30" y="548" font-size="12" fill="#5b6470">A-C e E derivano dalla versione normale, D dalla piccola. Accanto a ognuna: 40 px e 32 px.</text>
+</svg>

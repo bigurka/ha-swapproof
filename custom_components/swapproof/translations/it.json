@@ -1,0 +1,371 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crea un dispositivo SwapProof",
+        "description": "Un dispositivo SwapProof espone entità stabili che specchiano quelle fisiche. Le automazioni usano le entità stabili, così puoi cambiare l'hardware senza toccarle.",
+        "data": {
+          "name": "Nome del dispositivo SwapProof",
+          "device": "Dispositivo fisico (facoltativo)",
+          "recipe": "Cosa vuoi creare?"
+        },
+        "data_description": {
+          "device": "Scegli un dispositivo fisico per avere le sue entità già proposte. Nel passo successivo puoi aggiungere anche entità di altri dispositivi."
+        }
+      },
+      "roles": {
+        "title": "Scegli le entità",
+        "description": "Togli la spunta a quelle che non servono. Ognuna diventa un'entità stabile che la specchia.",
+        "data": {
+          "entities": "Entità del dispositivo fisico",
+          "extra": "Altre entità (di qualsiasi dispositivo)",
+          "adopt": "Adotta gli entity ID attuali",
+          "hide": "Nascondi le entità dell'hardware"
+        },
+        "data_description": {
+          "adopt": "L'entità stabile prende l'entity ID attuale (es. switch.caldaia) e quella fisica viene rinominata aggiungendo _hw in fondo. Automazioni, script e dashboard esistenti continuano a funzionare senza modifiche.",
+          "hide": "Le entità fisiche passano a Visibile = off: continuano a funzionare ma spariscono dalle dashboard automatiche. Tornano visibili se rimuovi SwapProof."
+        }
+      },
+      "reconfigure": {
+        "title": "Dispositivo SwapProof",
+        "menu_options": {
+          "replace_device": "Sostituisci il dispositivo fisico",
+          "change_sources": "Cambia singole sorgenti",
+          "edit_roles": "Aggiungi o togli entità",
+          "adopt": "Adotta gli entity ID",
+          "remove": "Rimuovi SwapProof da questo dispositivo",
+          "change_types": "Tipo di entità (interruttore, luce, ...)",
+          "recipe_settings": "Impostazioni del dispositivo",
+          "events": "Eventi esposti (pulsanti)"
+        }
+      },
+      "replace_device": {
+        "title": "Sostituisci il dispositivo fisico",
+        "description": "Scegli il nuovo dispositivo fisico. SwapProof propone un abbinamento per ogni entità; puoi correggerlo nel passo successivo.",
+        "data": {
+          "device": "Nuovo dispositivo fisico"
+        }
+      },
+      "map": {
+        "title": "Controlla gli abbinamenti",
+        "description": "Ogni riga è un'entità stabile e l'entità fisica che da ora in poi specchierà."
+      },
+      "confirm_map": {
+        "title": "Conferma la sostituzione",
+        "description": "Modifiche (⚠ segnala differenze da controllare):\n\n{changes}\n\nLe vecchie entità fisiche non vengono toccate: eliminale tu quando non servono più.",
+        "data": {
+          "hide": "Nascondi le entità del nuovo hardware (e rendi visibili le vecchie)"
+        }
+      },
+      "edit_roles": {
+        "title": "Aggiungi o togli entità",
+        "data": {
+          "remove": "Entità da togliere",
+          "extra": "Entità da aggiungere",
+          "adopt": "Adotta gli entity ID attuali di quelle aggiunte",
+          "main": "Entità principale (prende il nome del dispositivo)"
+        }
+      },
+      "adopt": {
+        "title": "Adotta gli entity ID",
+        "description": "L'entità stabile prende l'entity ID di quella fisica, che viene rinominata aggiungendo _hw in fondo.",
+        "data": {
+          "pick": "Entità da adottare"
+        }
+      },
+      "remove": {
+        "title": "Rimuovi SwapProof da questo dispositivo",
+        "description": "Le entità stabili verranno eliminate. Le automazioni che le usano smetteranno di funzionare, a meno che tu non restituisca gli entity ID originali alle entità fisiche.",
+        "data": {
+          "restore": "Restituisci gli entity ID originali alle entità fisiche",
+          "confirm": "Sì, rimuovi"
+        }
+      },
+      "types": {
+        "title": "Che tipo di entità vuoi?",
+        "description": "Per ogni interruttore scegli il tipo di entità: resta un interruttore oppure diventa luce, ventilatore, serratura, sirena, valvola o tapparella. L'entità resta una sola, dentro questo dispositivo (l'adozione degli entity ID non vale per i tipi diversi da interruttore). Valvola e tapparella sono interruttori \"travestiti\": acceso = aperta, spento = chiusa; serratura: acceso = sbloccata."
+      },
+      "change_types": {
+        "title": "Cambia tipo di entità",
+        "description": "Cambiando tipo l'entità stabile viene ricreata con un nuovo entity ID: aggiorna le automazioni che usano il vecchio. Le entità con entity ID adottato non sono modificabili."
+      },
+      "valve": {
+        "title": "Valvola con feedback",
+        "description": "Scegli lo switch che comanda la valvola (acceso = aperta) e, se li hai, i sensori che dicono se è completamente aperta o chiusa. Se dopo un comando il sensore non arriva entro il tempo massimo, si accende l'allarme.",
+        "data": {
+          "command": "Switch di comando (acceso = aperta)",
+          "open_sensor": "Sensore \"completamente aperta\" (facoltativo)",
+          "closed_sensor": "Sensore \"chiusa\" (facoltativo)",
+          "open_time": "Tempo massimo per aprire (secondi)",
+          "close_time": "Tempo massimo per chiudere (secondi)",
+          "hide": "Nascondi le entità fisiche usate",
+          "adopt_entity": "Prendi l'entity ID di una valvola esistente (facoltativo)"
+        },
+        "data_description": {
+          "adopt_entity": "La nuova valvola prende l'entity ID di quella scelta (che passa a _hw in fondo): automazioni e dashboard che la usano continuano a funzionare."
+        }
+      },
+      "recipe_settings": {
+        "title": "Impostazioni del dispositivo",
+        "description": "Cambia gli switch, i sensori, le lampade e i tempi. Per la valvola i tempi sono i limiti oltre i quali scatta l'allarme; per le cover a impulso sono i tempi del movimento, con cui SwapProof stima la posizione, e la chiusura automatica; per la luce composita sono il modo, le lampade e i pesi. Gli entity ID del dispositivo non cambiano.",
+        "data": {
+          "command": "Switch di comando (valvola: acceso = aperta; cancello e portone: impulso)",
+          "open_sensor": "Sensore \"aperto del tutto\" (facoltativo)",
+          "closed_sensor": "Sensore \"chiuso\" (facoltativo)",
+          "open_time": "Tempo per aprire (secondi)",
+          "close_time": "Tempo per chiudere (secondi)",
+          "adopt_entity": "Prendi l'entity ID di un'entità esistente dello stesso tipo (facoltativo)",
+          "pulse_time": "Durata dell'impulso in secondi (0 = lo Shelly produce già l'impulso, SwapProof non spegne lo switch)",
+          "partial_command": "Switch a impulso dell'apertura parziale / pedonale (facoltativo)",
+          "partial_open_time": "Tempo di apertura parziale (secondi)",
+          "partial_close_time": "Tempo di chiusura dopo l'apertura parziale (secondi)",
+          "photocell": "Fotocellule interrotte (facoltativo, acceso = interrotte)",
+          "partial_position": "Posizione stimata con una sola anta aperta, in % (di solito 50). Lo slider della cover: da 1 a questo valore = pedonale, oltre = apertura completa",
+          "light_mode": "Come si comportano le lampade",
+          "power_switch": "Switch di alimentazione (facoltativo)",
+          "lamps": "Lampade (uniforme e a cascata: luci dimmerabili; a gradini: anche switch)",
+          "weights": "Pesi delle lampade (facoltativo)",
+          "power_timeout": "Attesa massima delle lampade dopo l'accensione dello switch (secondi)",
+          "sunrise_minutes": "Effetto Alba: durata (minuti)",
+          "sunrise_level": "Effetto Alba: luminosità finale (%)",
+          "sunset_minutes": "Effetto Tramonto: durata (minuti)",
+          "alert_flashes": "Effetto Avviso: numero di lampeggi",
+          "auto_close": "Chiusura automatica dopo (secondi da aperto, 0 = nessuna)",
+          "cover_class": "Tipo di cover"
+        },
+        "data_description": {
+          "adopt_entity": "La valvola o il cancello prende l'entity ID dell'entità scelta (che passa a _hw in fondo): automazioni e dashboard che la usano continuano a funzionare.",
+          "weights": "Numeri separati da spazio o virgola, nello stesso ordine delle lampade (es. 1 1 2). Servono se le lampade hanno potenze diverse: nella cascata i tratti sono proporzionali ai pesi, nei gradini i gradini sono proporzionali. Vuoto = tutte uguali."
+        }
+      },
+      "light": {
+        "title": "Luce composita",
+        "description": "Una sola luce che comanda più lampade. Uniforme: stessa percentuale su tutte. A cascata: la percentuale è sul totale e le lampade si accendono una dopo l'altra (con 4 lampade, 0-25% porta la prima da 0 a 100%, 25-50% la seconda...). A gradini: lampade solo accese/spente, ognuna è un gradino (2 lampade: 0, 50, 100%). Se indichi lo switch di alimentazione, all'accensione SwapProof dà corrente, aspetta che le lampade tornino disponibili e poi applica la luminosità; per spegnere toglie corrente. La luce ha anche gli effetti Alba (sale piano dall'1% al livello finale), Tramonto (scende piano e spegne) e Avviso (lampeggia e torna com'era). Qualsiasi comando manuale ferma l'effetto.",
+        "data": {
+          "light_mode": "Come si comportano le lampade",
+          "power_switch": "Switch di alimentazione (facoltativo)",
+          "lamps": "Lampade (uniforme e a cascata: luci dimmerabili; a gradini: anche switch)",
+          "weights": "Pesi delle lampade (facoltativo)",
+          "power_timeout": "Attesa massima delle lampade dopo l'accensione dello switch (secondi)",
+          "hide": "Nascondi le entità fisiche usate",
+          "adopt_entity": "Prendi l'entity ID di una luce esistente (facoltativo)",
+          "sunrise_minutes": "Effetto Alba: durata (minuti)",
+          "sunrise_level": "Effetto Alba: luminosità finale (%)",
+          "sunset_minutes": "Effetto Tramonto: durata (minuti)",
+          "alert_flashes": "Effetto Avviso: numero di lampeggi"
+        },
+        "data_description": {
+          "weights": "Numeri separati da spazio o virgola, nello stesso ordine delle lampade (es. 1 1 2). Servono se le lampade hanno potenze diverse: nella cascata i tratti sono proporzionali ai pesi, nei gradini i gradini sono proporzionali. Vuoto = tutte uguali.",
+          "adopt_entity": "La nuova luce prende l'entity ID di quella scelta (che passa a _hw in fondo): automazioni e dashboard che la usano continuano a funzionare."
+        }
+      },
+      "events": {
+        "title": "Eventi esposti",
+        "description": "Ogni evento che spunti diventa un'entità evento stabile di questo dispositivo (per esempio il click lungo del pulsante di un Shelly). Le automazioni usano quella: se cambi l'hardware, in Riconfigura scegli il nuovo evento e l'entity ID resta lo stesso. Il click breve di un pulsante che comanda direttamente il relè arriva comunque come evento.",
+        "data": {
+          "events": "Eventi dei dispositivi fisici",
+          "extra": "Altri eventi (di qualsiasi dispositivo)"
+        }
+      },
+      "new_events": {
+        "title": "Eventi esposti",
+        "description": "I dispositivi fisici che hai scelto hanno degli eventi (di solito i pulsanti). Spunta quelli che vuoi esporre da questo dispositivo, oppure lascia tutto vuoto: potrai farlo dopo da Riconfigura.",
+        "data": {
+          "events": "Eventi dei dispositivi fisici",
+          "extra": "Altri eventi (di qualsiasi dispositivo)"
+        }
+      },
+      "pulse_cover": {
+        "title": "Cover a impulso (cancello, portone, garage...)",
+        "description": "La cover si comanda con un impulso su uno switch. Non c'è feedback: SwapProof stima la posizione dai tempi. Un impulso apre; con la chiusura automatica (secondi da aperto) si richiude da sola, con 0 resta aperta finché un altro impulso la chiude. Un impulso durante il movimento lo ferma; il successivo riparte. Le fotocellule interrotte (se le colleghi) congelano i tempi. I sensori aperto/chiuso sono facoltativi e correggono la stima. Se indichi lo switch del pedonale (apertura parziale), la cover ha anche lo slider di posizione (da 1 alla posizione del pedonale = pedonale, oltre = apertura completa).",
+        "data": {
+          "command": "Switch di comando (impulso)",
+          "cover_class": "Tipo di cover",
+          "open_time": "Tempo per aprire (secondi)",
+          "auto_close": "Chiusura automatica dopo (secondi da aperto, 0 = nessuna)",
+          "close_time": "Tempo per chiudere (secondi)",
+          "open_sensor": "Sensore \"completamente aperto\" (facoltativo)",
+          "closed_sensor": "Sensore \"chiuso\" (facoltativo)",
+          "pulse_time": "Durata dell'impulso in secondi (0 = lo Shelly produce già l'impulso, SwapProof non spegne lo switch)",
+          "partial_command": "Switch a impulso dell'apertura parziale / pedonale (facoltativo)",
+          "partial_open_time": "Tempo di apertura parziale (secondi)",
+          "partial_close_time": "Tempo di chiusura dopo l'apertura parziale (secondi)",
+          "photocell": "Fotocellule interrotte (facoltativo, acceso = interrotte)",
+          "hide": "Nascondi le entità fisiche usate",
+          "adopt_entity": "Prendi l'entity ID di una cover esistente (facoltativo)",
+          "partial_position": "Posizione stimata con una sola anta aperta, in % (di solito 50). Lo slider della cover: da 1 a questo valore = pedonale, oltre = apertura completa"
+        },
+        "data_description": {
+          "adopt_entity": "La cover prende l'entity ID della cover scelta (che passa a _hw in fondo): automazioni e dashboard che la usano continuano a funzionare."
+        }
+      },
+      "carremote": {
+        "title": "Dispositivo CarRemote",
+        "description": "Questo dispositivo riceve dall'app CarRemote i nomi e gli ID dei pulsanti, solo per poterli copiare nelle automazioni.\n\nScrivi questo ID nel campo \"ID del webhook di sincronizzazione\" dell'app (Impostazioni, Sincronizzazione con Home Assistant):\n\n`{sync_id}`\n\nPer sincronizzare: premi Sincronizza in Home Assistant (resta in attesa 10 minuti), poi Sincronizza con Home Assistant nell'app. Gli ID restano visibili 1 ora, o fino al riavvio di Home Assistant."
+      },
+      "carremote_settings": {
+        "title": "Impostazioni di CarRemote",
+        "description": "ID di sincronizzazione attuale:\n\n`{sync_id}`\n\nSe pensi che lo abbia visto qualcun altro, rigeneralo e riscrivilo nell'app.",
+        "data": {
+          "regenerate": "Rigenera l'ID di sincronizzazione"
+        }
+      }
+    },
+    "error": {
+      "no_roles": "Scegli almeno un'entità.",
+      "map_incomplete": "Scegli un'entità fisica per ogni riga.",
+      "same_entity": "Le entità scelte (switch e sensori) devono essere tutte diverse.",
+      "no_lamps": "Scegli almeno una lampada.",
+      "lamps_need_lights": "In modo uniforme o a cascata le lampade devono essere luci dimmerabili (light). Gli switch si usano solo a gradini.",
+      "steps_need_two": "A gradini servono almeno due lampade.",
+      "weights_mismatch": "I pesi devono essere numeri maggiori di zero, tanti quante le lampade."
+    },
+    "abort": {
+      "reconfigure_successful": "Fatto.",
+      "nothing_to_adopt": "Tutte le entità sono già state adottate.",
+      "removed": "Dispositivo SwapProof rimosso.",
+      "cancelled": "Non è stato cambiato nulla.",
+      "nothing_to_change": "Non ci sono interruttori da modificare."
+    }
+  },
+  "issues": {
+    "source_missing": {
+      "title": "Entità fisica mancante in {device}",
+      "description": "L'entità fisica dietro \"{role}\" nel dispositivo SwapProof \"{device}\" non esiste più. Apri la voce dell'integrazione del dispositivo, scegli Riconfigura e indica una nuova sorgente."
+    }
+  },
+  "exceptions": {
+    "source_missing_action": {
+      "message": "\"{role}\" non ha un'entità fisica a cui inviare il comando."
+    },
+    "calibration_busy": {
+      "message": "Una calibrazione è già in corso: annullala o completala prima."
+    },
+    "calibration_no_partial": {
+      "message": "Questo dispositivo non ha l'apertura parziale (pedonale)."
+    },
+    "calibration_gate_not_closed": {
+      "message": "Per calibrare, il cancello deve risultare chiuso. Chiudilo e usa \"Segna come chiuso\"."
+    },
+    "calibration_not_running": {
+      "message": "Nessuna calibrazione in corso: premi prima \"Calibrazione: avvia\"."
+    },
+    "calibration_nothing_to_apply": {
+      "message": "Non c'è nessuna calibrazione completata da applicare."
+    },
+    "calibration_no_mark": {
+      "message": "Questo dispositivo misura da solo: non serve il pulsante Segna."
+    },
+    "calibration_no_feedback": {
+      "message": "La valvola non ha sensori aperta/chiusa: la misura automatica non è possibile."
+    },
+    "calibration_valve_not_ready": {
+      "message": "La valvola deve essere ferma, aperta o chiusa, per avviare la calibrazione."
+    }
+  },
+  "selector": {
+    "exposure": {
+      "options": {
+        "switch": "Interruttore",
+        "light": "Luce",
+        "fan": "Ventilatore",
+        "lock": "Serratura",
+        "siren": "Sirena",
+        "valve": "Valvola",
+        "cover": "Tapparella / cover"
+      }
+    },
+    "recipe": {
+      "options": {
+        "copy": "Copia di entità fisiche (sensori, interruttori, luci...)",
+        "valve_feedback": "Valvola con feedback e allarme",
+        "light_composite": "Luce composita (più lampade, o lampade on/off che diventano dimmerabili)",
+        "pulse_cover": "Cover a impulso (cancello, portone, garage; chiusura automatica facoltativa)",
+        "carremote": "CarRemote (riceve nomi e ID dei pulsanti dall'app Android)"
+      }
+    },
+    "light_mode": {
+      "options": {
+        "uniform": "Uniforme: la stessa percentuale su tutte le lampade",
+        "cascade": "A cascata: le lampade si accendono una dopo l'altra",
+        "steps": "A gradini: lampade on/off, ognuna è un gradino"
+      }
+    },
+    "cover_class": {
+      "options": {
+        "gate": "Cancello",
+        "garage": "Garage / portone sezionale",
+        "door": "Porta",
+        "window": "Finestra",
+        "shutter": "Tapparella",
+        "awning": "Tenda da sole",
+        "blind": "Veneziana",
+        "curtain": "Tenda"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problema"
+      },
+      "carremote_waiting": {
+        "name": "In attesa degli ID"
+      }
+    },
+    "button": {
+      "partial": {
+        "name": "Apertura parziale"
+      },
+      "mark_closed": {
+        "name": "Segna come chiuso"
+      },
+      "mark_open": {
+        "name": "Segna come aperto"
+      },
+      "calibration_start": {
+        "name": "Calibrazione: avvia"
+      },
+      "calibration_start_partial": {
+        "name": "Calibrazione: avvia pedonale"
+      },
+      "calibration_mark": {
+        "name": "Calibrazione: segna"
+      },
+      "calibration_cancel": {
+        "name": "Calibrazione: annulla"
+      },
+      "calibration_apply": {
+        "name": "Calibrazione: applica"
+      },
+      "carremote_sync": {
+        "name": "Sincronizza"
+      }
+    },
+    "image": {
+      "carremote_qr": {
+        "name": "QR di sincronizzazione"
+      }
+    },
+    "sensor": {
+      "calibration": {
+        "name": "Calibrazione",
+        "state": {
+          "idle": "Inattiva",
+          "wait_open": "Premi Segna quando ha finito di aprirsi",
+          "wait_pause_end": "Premi Segna quando comincia a chiudersi",
+          "wait_close_command": "Premi Segna per dare l'impulso di chiusura",
+          "wait_closed": "Premi Segna quando ha finito di chiudersi",
+          "measuring_open": "Misura dell'apertura in corso",
+          "measuring_close": "Misura della chiusura in corso",
+          "complete": "Completata: premi Applica",
+          "error": "Errore (vedi l'attributo error)"
+        }
+      },
+      "carremote_last_sync": {
+        "name": "Ultima sincronizzazione"
+      }
+    }
+  }
+}

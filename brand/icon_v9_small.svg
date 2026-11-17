@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="512" height="512">
+  <title>SwapProof (versione piccola)</title>
+  <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+  <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#ffffff"/>
+  <path d="M80 60 V122" fill="none" stroke="#0b3d7a" stroke-width="14" stroke-linecap="round"/>
+  <g fill="none" stroke="#0b3d7a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 98 H60 L52 90"/>
+    <path d="M72 112 H56 L48 104"/>
+  </g>
+  <circle cx="46" cy="88" r="15" fill="#0ea5e9"/>
+  <path d="M88 98 L102 84" fill="none" stroke="#ea580c" stroke-width="14"/>
+  <path d="M88 98 L102 84" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <circle cx="111" cy="73" r="15" fill="#ffffff" stroke="#ea580c" stroke-width="5.5"/>
+  <path d="M92 112 H108" fill="none" stroke="#ea580c" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="106,103 118,112 106,121" fill="#ea580c"/>
+  <circle cx="80" cy="49" r="19" fill="#0b3d7a"/>
+  <rect x="68" y="37" width="11" height="11" rx="2.6" fill="#ffffff"/>
+  <rect x="81" y="37" width="11" height="11" rx="2.6" fill="#0ea5e9"/>
+  <rect x="68" y="50" width="11" height="11" rx="2.6" fill="#0ea5e9"/>
+  <rect x="81" y="50" width="11" height="11" rx="2.6" fill="#ffffff"/>
+</svg>

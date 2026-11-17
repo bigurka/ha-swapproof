@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="1320" height="630" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="880" height="420" fill="#f4f5f7"/>
+
+  <g transform="translate(30,30)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M53.7 76.4 A28 28 0 0 1 106.3 76.4" fill="none" stroke="#0b5cad" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="109,83.9 112.4,74.2 100.2,78.6" fill="#0b5cad" stroke="#0b5cad" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M106.3 95.6 A28 28 0 0 1 53.7 95.6" fill="none" stroke="#0b5cad" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="51,88.1 47.6,97.8 59.8,93.4" fill="#0b5cad" stroke="#0b5cad" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="74" y="73" width="4" height="10" rx="2" fill="#0b5cad"/>
+    <rect x="82" y="73" width="4" height="10" rx="2" fill="#0b5cad"/>
+    <rect x="70" y="82" width="20" height="14" rx="5" fill="#0b5cad"/>
+  </g>
+  <text x="110" y="224" text-anchor="middle" font-size="16" font-weight="600" fill="#1b1f24">Attuale</text>
+  <text x="110" y="244" text-anchor="middle" font-size="13" fill="#5b6470">frecce circolari + spina</text>
+
+  <g transform="translate(240,30)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M52 70 H98" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
+    <polygon points="98,58 118,70 98,82" fill="#ea580c" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M108 98 H62" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
+    <polygon points="62,86 42,98 62,110" fill="#ea580c" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <text x="320" y="224" text-anchor="middle" font-size="16" font-weight="600" fill="#1b1f24">v2</text>
+  <text x="320" y="244" text-anchor="middle" font-size="13" fill="#5b6470">solo frecce opposte arancio</text>
+
+  <g transform="translate(450,30)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M54 56 H94" fill="none" stroke="#0b3d7a" stroke-width="7" stroke-linecap="round"/>
+    <polygon points="94,46 112,56 94,66" fill="#ea580c" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M106 104 H66" fill="none" stroke="#0b3d7a" stroke-width="7" stroke-linecap="round"/>
+    <polygon points="66,94 48,104 66,114" fill="#0ea5e9" stroke="#0ea5e9" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M80 94 V74 M80 86 L68 74 M80 86 L92 74" fill="none" stroke="#0b3d7a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="68" cy="72" r="5" fill="#0ea5e9"/>
+    <circle cx="92" cy="72" r="5" fill="#ea580c"/>
+    <circle cx="80" cy="70" r="5" fill="#0b3d7a"/>
+  </g>
+  <text x="530" y="224" text-anchor="middle" font-size="16" font-weight="600" fill="#1b1f24">v3</text>
+  <text x="530" y="244" text-anchor="middle" font-size="13" fill="#5b6470">frecce + albero, punte bicolore</text>
+
+  <g transform="translate(660,30)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M80 118 V84 M80 102 L58 78 M80 102 L102 78" fill="none" stroke="#0b3d7a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="58" cy="72" r="9" fill="#0ea5e9"/>
+    <circle cx="102" cy="72" r="9" fill="#ea580c"/>
+    <circle cx="80" cy="76" r="9" fill="#0b3d7a"/>
+  </g>
+  <text x="740" y="224" text-anchor="middle" font-size="16" font-weight="600" fill="#1b1f24">v3 semplificata</text>
+  <text x="740" y="244" text-anchor="middle" font-size="13" fill="#5b6470">solo albero, due punte colorate</text>
+
+  <text x="30" y="290" font-size="13" fill="#5b6470">Le stesse icone a 64 px, 32 px e su fondo scuro</text>
+
+  <g transform="translate(30,305) scale(0.4)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M53.7 76.4 A28 28 0 0 1 106.3 76.4" fill="none" stroke="#0b5cad" stroke-width="7" stroke-linecap="round"/>
+    <path d="M106.3 95.6 A28 28 0 0 1 53.7 95.6" fill="none" stroke="#0b5cad" stroke-width="7" stroke-linecap="round"/>
+    <rect x="70" y="78" width="20" height="18" rx="5" fill="#0b5cad"/>
+  </g>
+  <g transform="translate(240,305) scale(0.4)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M52 70 H98" fill="none" stroke="#ea580c" stroke-width="10" stroke-linecap="round"/>
+    <polygon points="98,58 118,70 98,82" fill="#ea580c" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M108 98 H62" fill="none" stroke="#ea580c" stroke-width="10" stroke-linecap="round"/>
+    <polygon points="62,86 42,98 62,110" fill="#ea580c" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(450,305) scale(0.4)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M54 56 H94" fill="none" stroke="#0b3d7a" stroke-width="8" stroke-linecap="round"/>
+    <polygon points="94,46 112,56 94,66" fill="#ea580c" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M106 104 H66" fill="none" stroke="#0b3d7a" stroke-width="8" stroke-linecap="round"/>
+    <polygon points="66,94 48,104 66,114" fill="#0ea5e9" stroke="#0ea5e9" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M80 94 V74 M80 86 L68 74 M80 86 L92 74" fill="none" stroke="#0b3d7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="68" cy="72" r="6" fill="#0ea5e9"/>
+    <circle cx="92" cy="72" r="6" fill="#ea580c"/>
+    <circle cx="80" cy="70" r="6" fill="#0b3d7a"/>
+  </g>
+  <g transform="translate(660,305) scale(0.4)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M80 118 V84 M80 102 L58 78 M80 102 L102 78" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="58" cy="72" r="10" fill="#0ea5e9"/>
+    <circle cx="102" cy="72" r="10" fill="#ea580c"/>
+    <circle cx="80" cy="76" r="10" fill="#0b3d7a"/>
+  </g>
+
+  <rect x="30" y="378" width="820" height="32" rx="8" fill="#1b1f24"/>
+  <g transform="translate(40,382) scale(0.15)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M53.7 76.4 A28 28 0 0 1 106.3 76.4" fill="none" stroke="#0b5cad" stroke-width="10" stroke-linecap="round"/>
+    <path d="M106.3 95.6 A28 28 0 0 1 53.7 95.6" fill="none" stroke="#0b5cad" stroke-width="10" stroke-linecap="round"/>
+    <rect x="70" y="78" width="20" height="18" rx="5" fill="#0b5cad"/>
+  </g>
+  <g transform="translate(250,382) scale(0.15)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M52 70 H98" fill="none" stroke="#ea580c" stroke-width="11" stroke-linecap="round"/>
+    <polygon points="98,58 118,70 98,82" fill="#ea580c" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M108 98 H62" fill="none" stroke="#ea580c" stroke-width="11" stroke-linecap="round"/>
+    <polygon points="62,86 42,98 62,110" fill="#ea580c" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(460,382) scale(0.15)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M54 56 H94" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+    <polygon points="94,44 114,56 94,68" fill="#ea580c" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M106 104 H66" fill="none" stroke="#0b3d7a" stroke-width="9" stroke-linecap="round"/>
+    <polygon points="66,92 46,104 66,116" fill="#0ea5e9" stroke="#0ea5e9" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="80" cy="80" r="11" fill="#0b3d7a"/>
+  </g>
+  <g transform="translate(670,382) scale(0.15)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M80 118 V84 M80 102 L58 78 M80 102 L102 78" fill="none" stroke="#0b3d7a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="58" cy="72" r="11" fill="#0ea5e9"/>
+    <circle cx="102" cy="72" r="11" fill="#ea580c"/>
+    <circle cx="80" cy="76" r="11" fill="#0b3d7a"/>
+  </g>
+</svg>

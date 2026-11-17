@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="1290" height="495" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="860" height="330" fill="#f4f5f7"/>
+
+  <g transform="translate(30,30)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M80 126 V64" fill="none" stroke="#0b3d7a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M80 104 L108 80" fill="none" stroke="#0b3d7a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M77 101 L55 82" fill="none" stroke="#0b3d7a" stroke-width="7" stroke-dasharray="6 5"/>
+    <circle cx="52" cy="78" r="10" fill="#0ea5e9"/>
+    <circle cx="108" cy="78" r="10" fill="#ea580c"/>
+    <circle cx="80" cy="52" r="13" fill="#0b3d7a"/>
+    <circle cx="80" cy="48.5" r="4" fill="#fff"/>
+    <path d="M72.5 60 A7.5 7 0 0 1 87.5 60 Z" fill="#fff"/>
+  </g>
+
+  <g transform="translate(230,30) scale(0.4)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M80 126 V64" fill="none" stroke="#0b3d7a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M80 104 L108 80" fill="none" stroke="#0b3d7a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M77 101 L55 82" fill="none" stroke="#0b3d7a" stroke-width="8" stroke-dasharray="6 5"/>
+    <circle cx="52" cy="78" r="11" fill="#0ea5e9"/>
+    <circle cx="108" cy="78" r="11" fill="#ea580c"/>
+    <circle cx="80" cy="52" r="14" fill="#0b3d7a"/>
+  </g>
+  <text x="262" y="112" text-anchor="middle" font-size="12" fill="#5b6470">64 px</text>
+
+  <g transform="translate(320,30) scale(0.2)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M80 126 V64 M80 104 L108 80 M80 104 L52 80" fill="none" stroke="#0b3d7a" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="52" cy="78" r="13" fill="#0ea5e9"/>
+    <circle cx="108" cy="78" r="13" fill="#ea580c"/>
+    <circle cx="80" cy="52" r="15" fill="#0b3d7a"/>
+  </g>
+  <text x="336" y="112" text-anchor="middle" font-size="12" fill="#5b6470">32 px</text>
+
+  <rect x="230" y="125" width="200" height="65" rx="12" fill="#1b1f24"/>
+  <g transform="translate(246,137) scale(0.25)">
+    <rect width="160" height="160" rx="32" fill="#0b5cad"/>
+    <path d="M80 24 L128 42 V82 C128 112 108 132 80 144 C52 132 32 112 32 82 V42 Z" fill="#fff"/>
+    <path d="M80 126 V64" fill="none" stroke="#0b3d7a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M80 104 L108 80" fill="none" stroke="#0b3d7a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M77 101 L55 82" fill="none" stroke="#0b3d7a" stroke-width="8" stroke-dasharray="6 5"/>
+    <circle cx="52" cy="78" r="11" fill="#0ea5e9"/>
+    <circle cx="108" cy="78" r="11" fill="#ea580c"/>
+    <circle cx="80" cy="52" r="14" fill="#0b3d7a"/>
+  </g>
+  <text x="300" y="155" font-size="14" fill="#e6e6e6">SwapProof</text>
+  <text x="300" y="173" font-size="11" fill="#9aa3ad">Swap the hardware.</text>
+
+  <g transform="translate(470,50)">
+    <circle cx="10" cy="10" r="10" fill="#0b3d7a"/>
+    <text x="30" y="15" font-size="15" fill="#1b1f24">In alto: tu, l'utente</text>
+    <text x="30" y="34" font-size="12" fill="#5b6470">sereno quando cambia l'hardware</text>
+    <circle cx="10" cy="68" r="10" fill="#0ea5e9"/>
+    <text x="30" y="73" font-size="15" fill="#1b1f24">A sinistra: dispositivo hardware</text>
+    <text x="30" y="92" font-size="12" fill="#5b6470">collegamento tratteggiato: sostituibile</text>
+    <circle cx="10" cy="126" r="10" fill="#ea580c"/>
+    <text x="30" y="131" font-size="15" fill="#1b1f24">A destra: dispositivo astratto</text>
+    <text x="30" y="150" font-size="12" fill="#5b6470">collegamento pieno: stabile</text>
+  </g>
+
+  <text x="30" y="225" font-size="16" font-weight="600" fill="#1b1f24">v4: albero a tre nodi nello scudo</text>
+  <text x="30" y="246" font-size="13" fill="#5b6470">Il tratteggio a sinistra dice "questo si cambia", il tronco pieno a destra "questo resta".</text>
+</svg>

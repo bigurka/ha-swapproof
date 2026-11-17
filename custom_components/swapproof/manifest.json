@@ -1,0 +1,13 @@
+{
+  "domain": "swapproof",
+  "name": "SwapProof",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["webhook"],
+  "documentation": "https://github.com/bigurka/ha-swapproof",
+  "integration_type": "device",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/bigurka/ha-swapproof/issues",
+  "requirements": ["segno==1.6.6"],
+  "version": "0.9.0"
+}

@@ -1,0 +1,371 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Create a SwapProof device",
+        "description": "A SwapProof device exposes stable entities that mirror physical ones. Automations use the stable entities, so you can swap the hardware later without touching them.",
+        "data": {
+          "name": "Name of the SwapProof device",
+          "device": "Physical device (optional)",
+          "recipe": "What do you want to create?"
+        },
+        "data_description": {
+          "device": "Pick a physical device to get its entities proposed. You can also add entities from other devices in the next step."
+        }
+      },
+      "roles": {
+        "title": "Choose the entities",
+        "description": "Untick what you do not need. Each entity becomes a stable entity that mirrors it.",
+        "data": {
+          "entities": "Entities of the physical device",
+          "extra": "More entities (from any device)",
+          "adopt": "Adopt current entity IDs",
+          "hide": "Hide the hardware's entities"
+        },
+        "data_description": {
+          "adopt": "The stable entity takes the current entity ID (e.g. switch.boiler) and the physical entity is renamed with _hw added at the end. Existing automations, scripts and dashboards keep working with no edits.",
+          "hide": "The physical entities are set to Visible = off: they keep working but disappear from auto-generated dashboards. They become visible again if you remove SwapProof."
+        }
+      },
+      "reconfigure": {
+        "title": "SwapProof device",
+        "menu_options": {
+          "replace_device": "Replace the physical device",
+          "change_sources": "Change single sources",
+          "edit_roles": "Add or remove entities",
+          "adopt": "Adopt entity IDs",
+          "remove": "Remove SwapProof from this device",
+          "change_types": "Entity type (switch, light, ...)",
+          "recipe_settings": "Device settings",
+          "events": "Exposed events (buttons)"
+        }
+      },
+      "replace_device": {
+        "title": "Replace the physical device",
+        "description": "Pick the new physical device. SwapProof proposes a match for every entity; you can fix it in the next step.",
+        "data": {
+          "device": "New physical device"
+        }
+      },
+      "map": {
+        "title": "Check the matches",
+        "description": "Each row is a stable entity and the physical entity it will mirror from now on."
+      },
+      "confirm_map": {
+        "title": "Confirm the replacement",
+        "description": "Changes (⚠ marks differences you should check):\n\n{changes}\n\nOld physical entities are left untouched: remove them yourself when you no longer need them.",
+        "data": {
+          "hide": "Hide the new hardware's entities (and make the old ones visible again)"
+        }
+      },
+      "edit_roles": {
+        "title": "Add or remove entities",
+        "data": {
+          "remove": "Entities to remove",
+          "extra": "Entities to add",
+          "adopt": "Adopt current entity IDs of the added ones",
+          "main": "Main entity (takes the device name)"
+        }
+      },
+      "adopt": {
+        "title": "Adopt entity IDs",
+        "description": "The stable entity takes the entity ID of the physical one, which is renamed with _hw added at the end.",
+        "data": {
+          "pick": "Entities to adopt"
+        }
+      },
+      "remove": {
+        "title": "Remove SwapProof from this device",
+        "description": "The stable entities will be deleted. Automations that use them will stop working unless the original entity IDs are given back to the physical entities.",
+        "data": {
+          "restore": "Give the original entity IDs back to the physical entities",
+          "confirm": "Yes, remove it"
+        }
+      },
+      "types": {
+        "title": "Which kind of entity do you want?",
+        "description": "For each switch choose the entity type: it stays a switch or becomes a light, fan, lock, siren, valve or cover. There is still a single entity, inside this device (adopting entity IDs does not apply to types other than switch). Valve and cover are \"disguised\" switches: on = open, off = closed; lock: on = unlocked."
+      },
+      "change_types": {
+        "title": "Change entity type",
+        "description": "Changing the type recreates the stable entity with a new entity ID: update the automations that use the old one. Entities with an adopted entity ID cannot be changed."
+      },
+      "valve": {
+        "title": "Valve with feedback",
+        "description": "Pick the switch that drives the valve (on = open) and, if you have them, the sensors that tell whether it is fully open or closed. If the sensor does not arrive within the maximum time after a command, the alarm turns on.",
+        "data": {
+          "command": "Command switch (on = open)",
+          "open_sensor": "\"Fully open\" sensor (optional)",
+          "closed_sensor": "\"Closed\" sensor (optional)",
+          "open_time": "Maximum time to open (seconds)",
+          "close_time": "Maximum time to close (seconds)",
+          "hide": "Hide the physical entities used",
+          "adopt_entity": "Take over the entity ID of an existing valve (optional)"
+        },
+        "data_description": {
+          "adopt_entity": "The new valve takes the entity ID of the chosen one (which gets _hw added at the end): automations and dashboards that use it keep working."
+        }
+      },
+      "recipe_settings": {
+        "title": "Device settings",
+        "description": "Change the switches, the sensors, the lamps and the times. For the valve the times are the limits after which the alarm turns on; for pulse covers they are the movement times SwapProof uses to estimate the position, plus the auto-close; for the composite light they are the mode, the lamps and the weights. The device's entity IDs do not change.",
+        "data": {
+          "command": "Command switch (valve: on = open; gate and door: pulse)",
+          "open_sensor": "\"Fully open\" sensor (optional)",
+          "closed_sensor": "\"Closed\" sensor (optional)",
+          "open_time": "Time to open (seconds)",
+          "close_time": "Time to close (seconds)",
+          "adopt_entity": "Take over the entity ID of an existing entity of the same type (optional)",
+          "pulse_time": "Pulse length in seconds (0 = the Shelly already produces the pulse, SwapProof does not switch it off)",
+          "partial_command": "Partial / pedestrian opening pulse switch (optional)",
+          "partial_open_time": "Partial opening time (seconds)",
+          "partial_close_time": "Closing time after a partial opening (seconds)",
+          "photocell": "Photocells interrupted (optional, on = interrupted)",
+          "partial_position": "Estimated position with a single leaf open, in % (usually 50). Cover slider: from 1 up to this value = pedestrian, above = full opening",
+          "light_mode": "How the lamps behave",
+          "power_switch": "Power switch (optional)",
+          "lamps": "Lamps (uniform and cascade: dimmable lights; steps: switches too)",
+          "weights": "Lamp weights (optional)",
+          "power_timeout": "Maximum wait for the lamps after the power switch turns on (seconds)",
+          "sunrise_minutes": "Sunrise effect: duration (minutes)",
+          "sunrise_level": "Sunrise effect: final brightness (%)",
+          "sunset_minutes": "Sunset effect: duration (minutes)",
+          "alert_flashes": "Alert effect: number of flashes",
+          "auto_close": "Auto-close after (seconds once open, 0 = none)",
+          "cover_class": "Cover type"
+        },
+        "data_description": {
+          "adopt_entity": "The valve or gate takes the entity ID of the chosen entity (which gets _hw added at the end): automations and dashboards that use it keep working.",
+          "weights": "Numbers separated by space or comma, in the same order as the lamps (e.g. 1 1 2). Use them when the lamps have different power: in cascade the sections are proportional to the weights, in steps the steps are. Empty = all equal."
+        }
+      },
+      "light": {
+        "title": "Composite light",
+        "description": "One light that drives several lamps. Uniform: the same percentage on all of them. Cascade: the percentage is on the total and the lamps turn on one after the other (with 4 lamps, 0-25% takes the first from 0 to 100%, 25-50% the second...). Steps: on/off lamps only, each one is a step (2 lamps: 0, 50, 100%). If you give a power switch, SwapProof powers it on first, waits for the lamps to come back and then applies the brightness; to turn off it cuts the power. The light also has the effects Sunrise (slowly rises from 1% to the final level), Sunset (slowly dims and turns off) and Alert (flashes and goes back as it was). Any manual command stops the effect.",
+        "data": {
+          "light_mode": "How the lamps behave",
+          "power_switch": "Power switch (optional)",
+          "lamps": "Lamps (uniform and cascade: dimmable lights; steps: switches too)",
+          "weights": "Lamp weights (optional)",
+          "power_timeout": "Maximum wait for the lamps after the power switch turns on (seconds)",
+          "hide": "Hide the physical entities in use",
+          "adopt_entity": "Take over the entity ID of an existing light (optional)",
+          "sunrise_minutes": "Sunrise effect: duration (minutes)",
+          "sunrise_level": "Sunrise effect: final brightness (%)",
+          "sunset_minutes": "Sunset effect: duration (minutes)",
+          "alert_flashes": "Alert effect: number of flashes"
+        },
+        "data_description": {
+          "weights": "Numbers separated by space or comma, in the same order as the lamps (e.g. 1 1 2). Use them when the lamps have different power: in cascade the sections are proportional to the weights, in steps the steps are. Empty = all equal.",
+          "adopt_entity": "The new light takes the entity ID of the chosen one (which gets _hw added at the end): automations and dashboards that use it keep working."
+        }
+      },
+      "events": {
+        "title": "Exposed events",
+        "description": "Every event you tick becomes a stable event entity of this device (for example the long press of a Shelly button). Automations use that one: if you change the hardware, pick the new event in Reconfigure and the entity ID stays the same. The short press of a button that drives the relay directly still arrives as an event.",
+        "data": {
+          "events": "Events of the physical devices",
+          "extra": "Other events (from any device)"
+        }
+      },
+      "new_events": {
+        "title": "Exposed events",
+        "description": "The physical devices you picked have events (usually buttons). Tick the ones you want to expose from this device, or leave all empty: you can do it later from Reconfigure.",
+        "data": {
+          "events": "Events of the physical devices",
+          "extra": "Other events (from any device)"
+        }
+      },
+      "pulse_cover": {
+        "title": "Pulse cover (gate, door, garage...)",
+        "description": "The cover is driven by a pulse on a switch. There is no feedback: SwapProof estimates the position from the times. A pulse opens it; with auto-close (seconds after it is open) it closes by itself, with 0 it stays open until another pulse closes it. A pulse while it moves stops it; the next one restarts it. Interrupted photocells (if you connect them) freeze the times. Open/closed sensors are optional and correct the estimate. If you give the pedestrian switch (partial opening), the cover also gets the position slider (from 1 to the pedestrian position = pedestrian, above = fully open).",
+        "data": {
+          "command": "Command switch (pulse)",
+          "cover_class": "Cover type",
+          "open_time": "Time to open (seconds)",
+          "auto_close": "Auto-close after (seconds once open, 0 = none)",
+          "close_time": "Time to close (seconds)",
+          "open_sensor": "\"Fully open\" sensor (optional)",
+          "closed_sensor": "\"Closed\" sensor (optional)",
+          "pulse_time": "Pulse length in seconds (0 = the Shelly already makes the pulse, SwapProof does not turn the switch off)",
+          "partial_command": "Pulse switch of the partial / pedestrian opening (optional)",
+          "partial_open_time": "Partial opening time (seconds)",
+          "partial_close_time": "Closing time after the partial opening (seconds)",
+          "photocell": "Photocells interrupted (optional, on = interrupted)",
+          "hide": "Hide the physical entities in use",
+          "adopt_entity": "Take over the entity ID of an existing cover (optional)",
+          "partial_position": "Estimated position with a single leaf open, in % (usually 50). The cover slider: from 1 to this value = pedestrian, above = fully open"
+        },
+        "data_description": {
+          "adopt_entity": "The cover takes the entity ID of the chosen cover (which gets _hw added at the end): automations and dashboards that use it keep working."
+        }
+      },
+      "carremote": {
+        "title": "CarRemote device",
+        "description": "This device receives the button names and IDs from the CarRemote app, only so you can copy them into your automations.\n\nType this ID in the app's \"Sync webhook ID\" field (Settings, Sync with Home Assistant):\n\n`{sync_id}`\n\nTo sync: press Sync in Home Assistant (it waits for 10 minutes), then Sync with Home Assistant in the app. The IDs stay visible for 1 hour, or until Home Assistant restarts."
+      },
+      "carremote_settings": {
+        "title": "CarRemote settings",
+        "description": "Current sync ID:\n\n`{sync_id}`\n\nIf you think someone else has seen it, regenerate it and type it again in the app.",
+        "data": {
+          "regenerate": "Regenerate the sync ID"
+        }
+      }
+    },
+    "error": {
+      "no_roles": "Pick at least one entity.",
+      "map_incomplete": "Pick a physical entity for every row.",
+      "same_entity": "The chosen entities (switch and sensors) must all be different.",
+      "no_lamps": "Choose at least one lamp.",
+      "lamps_need_lights": "In uniform or cascade mode the lamps must be dimmable lights (light). Switches are only used in steps mode.",
+      "steps_need_two": "Steps mode needs at least two lamps.",
+      "weights_mismatch": "Weights must be numbers greater than zero, as many as the lamps."
+    },
+    "abort": {
+      "reconfigure_successful": "Done.",
+      "nothing_to_adopt": "All entities have already been adopted.",
+      "removed": "SwapProof device removed.",
+      "cancelled": "Nothing was changed.",
+      "nothing_to_change": "There are no switches to change."
+    }
+  },
+  "issues": {
+    "source_missing": {
+      "title": "Physical entity missing in {device}",
+      "description": "The physical entity behind \"{role}\" in the SwapProof device \"{device}\" no longer exists. Open the device's integration entry, choose Reconfigure and pick a new source."
+    }
+  },
+  "exceptions": {
+    "source_missing_action": {
+      "message": "\"{role}\" has no physical entity to send the command to."
+    },
+    "calibration_busy": {
+      "message": "A calibration is already running: cancel or finish it first."
+    },
+    "calibration_no_partial": {
+      "message": "This device has no partial (pedestrian) opening."
+    },
+    "calibration_gate_not_closed": {
+      "message": "To calibrate, the gate must be closed. Close it and use \"Mark as closed\"."
+    },
+    "calibration_not_running": {
+      "message": "No calibration is running: press \"Calibration: start\" first."
+    },
+    "calibration_nothing_to_apply": {
+      "message": "There is no completed calibration to apply."
+    },
+    "calibration_no_mark": {
+      "message": "This device measures by itself: the Mark button is not needed."
+    },
+    "calibration_no_feedback": {
+      "message": "The valve has no open/closed sensors: automatic measurement is not possible."
+    },
+    "calibration_valve_not_ready": {
+      "message": "The valve must be still, open or closed, to start a calibration."
+    }
+  },
+  "selector": {
+    "exposure": {
+      "options": {
+        "switch": "Switch",
+        "light": "Light",
+        "fan": "Fan",
+        "lock": "Lock",
+        "siren": "Siren",
+        "valve": "Valve",
+        "cover": "Cover"
+      }
+    },
+    "recipe": {
+      "options": {
+        "copy": "Copy of physical entities (sensors, switches, lights...)",
+        "valve_feedback": "Valve with feedback and alarm",
+        "light_composite": "Composite light (several lamps, or on/off lamps that become dimmable)",
+        "pulse_cover": "Pulse cover (gate, door, garage; optional auto-close)",
+        "carremote": "CarRemote (receives button names and IDs from the Android app)"
+      }
+    },
+    "light_mode": {
+      "options": {
+        "uniform": "Uniform: the same percentage on every lamp",
+        "cascade": "Cascade: the lamps turn on one after the other",
+        "steps": "Steps: on/off lamps, each one is a step"
+      }
+    },
+    "cover_class": {
+      "options": {
+        "gate": "Gate",
+        "garage": "Garage / sectional door",
+        "door": "Door",
+        "window": "Window",
+        "shutter": "Shutter",
+        "awning": "Awning",
+        "blind": "Blind",
+        "curtain": "Curtain"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problem"
+      },
+      "carremote_waiting": {
+        "name": "Waiting for IDs"
+      }
+    },
+    "button": {
+      "partial": {
+        "name": "Partial opening"
+      },
+      "mark_closed": {
+        "name": "Mark as closed"
+      },
+      "mark_open": {
+        "name": "Mark as open"
+      },
+      "calibration_start": {
+        "name": "Calibration: start"
+      },
+      "calibration_start_partial": {
+        "name": "Calibration: start pedestrian"
+      },
+      "calibration_mark": {
+        "name": "Calibration: mark"
+      },
+      "calibration_cancel": {
+        "name": "Calibration: cancel"
+      },
+      "calibration_apply": {
+        "name": "Calibration: apply"
+      },
+      "carremote_sync": {
+        "name": "Sync"
+      }
+    },
+    "image": {
+      "carremote_qr": {
+        "name": "Sync QR code"
+      }
+    },
+    "sensor": {
+      "calibration": {
+        "name": "Calibration",
+        "state": {
+          "idle": "Idle",
+          "wait_open": "Press Mark when it has finished opening",
+          "wait_pause_end": "Press Mark when it starts closing",
+          "wait_close_command": "Press Mark to send the close pulse",
+          "wait_closed": "Press Mark when it has finished closing",
+          "measuring_open": "Measuring the opening",
+          "measuring_close": "Measuring the closing",
+          "complete": "Complete: press Apply",
+          "error": "Error (see the error attribute)"
+        }
+      },
+      "carremote_last_sync": {
+        "name": "Last sync"
+      }
+    }
+  }
+}
