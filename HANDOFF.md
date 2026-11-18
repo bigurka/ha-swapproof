@@ -317,13 +317,26 @@ Sincronizza nell'app; gli ID si vedono nell'area collegata del dispositivo per 1
 - App CarRemote 0.7.0: tasto "Inquadra il QR" (ZXing, `IntentIntegrator`) nelle impostazioni + link `carremote://sync` aperto dalla fotocamera (`SyncLinkActivity`).
 - Per attivarla: copiare, riavviare HA (installa segno), Ctrl+F5 nel browser.
 
+## Stato al 2026-11-18 (risposte di Marco al riepilogo dei punti aperti)
+- SwapProof 0.9.0 e' su `\\homeassistant\config` (verificato) e in uso; tutte le voci a versione 2.
+- **Cover a impulso (Cancello): provata dal vivo da Marco, funziona tutto, calibrazione compresa.** Le fotocellule le deve ancora
+  verificare lui (fattibilita' elettrica): finche' non ci sono, nessuna prova.
+- **Tramonto e Avviso: "sembrano funzionare"** (Marco fara' altri test). Colore RGB: solo test, le lampade a colori arriveranno.
+- Backup `core.config_entries.pre-0.7.0` su HA: cancellato (Marco, 2026-11-18). `valve.valvola_acs_hw`: Marco vuole che sia **nascosta**.
+- Automazione "Gestione Camera": Marco ha detto "vai" a preparare la modifica (vedi sotto, se fatta).
+- Test: ora **151 test OK con HA 2026.11.1** (il test che falliva sulla 2026.10.4 era solo una differenza di versione di HA; serve anche
+  `segno==1.6.6` nel venv di prova). Venv di prova: nella cartella temporanea della sessione, fuori progetto.
+- Repository GitHub: Marco ha detto "vai" (un solo repo con SwapProof e `carremote-app`), creato **privato** `bigurka/ha-swapproof`
+  (nome gia' nei link del manifest); renderlo pubblico e' una scelta a parte (prima togliere gli indirizzi IP dagli esempi e rileggere
+  HANDOFF). hassfest e validazione HACS girano su GitHub (workflow inclusi).
+- **App CarRemote: chiusa** (Marco, 2026-11-18: "tutto ok", salvo nuove funzionalita').
+
 ## Non fatto / non verificato
-- Mai provata sul HA reale di Marco (2026.11.1 via `\\homeassistant\config`): da copiare in `custom_components`.
-- hassfest e HACS validation girano solo su GitHub (workflow inclusi); repository GitHub **non creato**
-  (azione pubblica: solo su richiesta di Marco). `documentation`/`issue_tracker` nel manifest sono segnaposto.
-- Nessuna icona/brand ancora.
-- v0.2: motore attuatore con feedback, luce composita, light/cover/valve/number/select/event,
-  compensazione contatori energetici (offset). v0.3: media_player, climate.
+- Fotocellule del cancello: da verificare l'elettrica (Marco). Colore RGB e effetti colorati (alba colorata, arcobaleno, fuoco...),
+  poi Respiro/Candela/Onda/Via di notte: in programma, nessuna data.
+- Specchi light/cover/valve/number/select, compensazione contatori energetici (offset), media_player, climate: in programma.
+  Tapparelle/tende: rimandate (nessun hardware da provare; con Shelly in modalita' tapparella basta uno specchio di cover).
+- Nessuna icona/brand ancora oltre a quella gia' scelta (v15).
 
 ## Note tecniche
 - Il collegamento sorgente usa l'ID interno del registro entità (sopravvive ai rinomini).

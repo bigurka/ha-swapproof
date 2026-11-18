@@ -119,17 +119,17 @@ class CarRemoteTest {
     fun version1ConfigIsMigrated() {
         val v1 = """{"buttons":[
             {"name":"Cancello casa","url":"https://ha.example/api/webhook/id1","confirm":true,"color":"green"},
-            {"name":"Portone","url":"http://192.168.188.254:8123/api/webhook/id2","confirm":false,"color":"blue"},
+            {"name":"Portone","url":"http://192.168.1.2:8123/api/webhook/id2","confirm":false,"color":"blue"},
             {"name":"Altro","url":"non un indirizzo di HA","confirm":true,"color":"gray"}]}"""
         val config = ConfigCodec.decode(v1)
         assertEquals("https://ha.example", config.server)
         assertEquals(ButtonConfig("Cancello casa", "id1", "gate", false, Security.TAP), config.buttons[0])
         // Un altro server resta come indirizzo completo, cosi' continua a funzionare
-        assertEquals("http://192.168.188.254:8123/api/webhook/id2", config.buttons[1].id)
+        assertEquals("http://192.168.1.2:8123/api/webhook/id2", config.buttons[1].id)
         assertEquals(Security.NONE, config.buttons[1].security)
         assertEquals("non un indirizzo di HA", config.buttons[2].id)
         assertEquals(
-            "http://192.168.188.254:8123/api/webhook/id2",
+            "http://192.168.1.2:8123/api/webhook/id2",
             UrlBuilder.build(config.server, config.buttons[1].id),
         )
     }

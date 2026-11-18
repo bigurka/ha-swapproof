@@ -12,3 +12,7 @@ carremote-app/dist/
 .idea/
 *.iml
 *.apk
+
+# Chiavi di firma (mai nel repository)
+*.jks
+*.keystore
