@@ -111,6 +111,10 @@ class TimedButton(ButtonEntity):
             self._attr_entity_category = EntityCategory.CONFIG
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, entry.entry_id)})
 
+    async def async_added_to_hass(self) -> None:
+        # Il comando puo' arrivare dopo (avvio di HA): senza questo restano grigi.
+        self.async_on_remove(self._controller.add_listener(self.async_write_ha_state))
+
     @property
     def available(self) -> bool:
         return self._controller.available
@@ -145,6 +149,9 @@ class CalibrationButton(ButtonEntity):
         self._attr_translation_key = f"calibration_{kind}"
         self._attr_icon = self._ICONS[kind]
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, entry.entry_id)})
+
+    async def async_added_to_hass(self) -> None:
+        self.async_on_remove(self._controller.add_listener(self.async_write_ha_state))
 
     @property
     def available(self) -> bool:

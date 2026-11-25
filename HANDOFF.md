@@ -323,7 +323,12 @@ Sincronizza nell'app; gli ID si vedono nell'area collegata del dispositivo per 1
   verificare lui (fattibilita' elettrica): finche' non ci sono, nessuna prova.
 - **Tramonto e Avviso: "sembrano funzionare"** (Marco fara' altri test). Colore RGB: solo test, le lampade a colori arriveranno.
 - Backup `core.config_entries.pre-0.7.0` su HA: cancellato (Marco, 2026-11-18). `valve.valvola_acs_hw`: Marco vuole che sia **nascosta**.
-- Automazione "Gestione Camera": Marco ha detto "vai" a preparare la modifica (vedi sotto, se fatta).
+- Automazione "Gestione Camera": Marco aveva detto "vai", ma il 2026-11-18 l'ha gia' riscritta lui (trigger sul pulsante, azioni ancora
+  vuote): NON toccata, per non sovrascrivere il suo lavoro. Click lungo = "luce notturna" (scelta di Marco, 2026-11-18): creata un'automazione
+  SEPARATA `automation.camera_luce_notturna_click_lungo` (id 1795028656372): al `long` di `event.lampadario_pulsante_camera_da_letto`
+  (non da unavailable/unknown) accende `light.lampadario_camera_da_letto` a `input_number.bedroomnightlight` (1%). PROVATA dal vivo
+  (2026-11-18 ~19:05, click di Marco): click breve = il Shelly ha dato corrente e le strisce sono tornate al 3% di prima; click lungo ->
+  l'automazione e' partita in 2 ms e ha portato le 4 strisce all'1%; secondo click lungo = stesso risultato. `valve.valvola_acs_hw` nascosta il 2026-11-18 (registro entita', hidden_by user).
 - Test: ora **151 test OK con HA 2026.11.1** (il test che falliva sulla 2026.10.4 era solo una differenza di versione di HA; serve anche
   `segno==1.6.6` nel venv di prova). Venv di prova: nella cartella temporanea della sessione, fuori progetto.
 - Repository GitHub: Marco ha detto "vai" (un solo repo con SwapProof e `carremote-app`), creato **privato** `bigurka/ha-swapproof`
@@ -344,3 +349,9 @@ Sincronizza nell'app; gli ID si vedono nell'area collegata del dispositivo per 1
 - Nessun listener di aggiornamento sulla config entry: i flussi usano `async_update_reload_and_abort`.
 - Test: `python run_tests.py` (stub Windows + HA importato prima di pytest); ambiente: plugin 0.13.375 + HA 2026.11.1 `--no-deps`. 104 test OK (2026-11-13; `-p no:sugar`).
 - HA 2026.11: `device_registry.async_get_device` è deprecato (errore nei test): usare `async_get_device_by_identifier(identifier, config_entry_id)`.
+
+## 0.9.1 (2026-11-25): pulsanti grigi dopo il riavvio
+- Bug visto da Marco su Cancello Ovest: i pulsanti (calibrazione, parziale, segna aperto/chiuso; anche valvola) restavano
+  `unavailable` se il rele' di comando arrivava dopo l'avvio di HA. `TimedButton` e `CalibrationButton` non ascoltavano il
+  controller. Corretto in `button.py`; test `test_recipe_buttons_follow_command_that_arrives_late` (gate e valvola). 153 test OK.
+- Venv di prova ricreato (la pulizia dei temporanei aveva svuotato i vecchi): servono anche `httpx2==2.14.0` e `pyserial==3.5`.

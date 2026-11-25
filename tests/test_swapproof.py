@@ -2944,3 +2944,38 @@ async def test_entry_from_a_newer_version_is_not_touched(hass: HomeAssistant, hw
     assert entry.state is ConfigEntryState.MIGRATION_ERROR
     assert entry.version == 3 and entry.data == {CONF_ROLES: []}  # nessuna modifica ai dati
     await hass.config_entries.async_remove(entry.entry_id)  # (la prova di scarico non la gestisce)
+
+
+async def set_available(hass: HomeAssistant, entity, available: bool) -> None:
+    entity._attr_available = available
+    entity.async_write_ha_state()
+    await hass.async_block_till_done()
+
+
+@pytest.mark.parametrize("recipe", ["gate", "valve"])
+async def test_recipe_buttons_follow_command_that_arrives_late(
+    hass: HomeAssistant, hw, recipe
+) -> None:
+    """All'avvio il rele' di comando arriva dopo: i pulsanti non devono restare grigi."""
+    if recipe == "gate":
+        entry, _ = await make_gate(hass, hw, partial=True)
+    else:
+        entry = await make_valve(hass, hw)
+    command = hw["old"]["switch"]
+    buttons = [
+        e.entity_id
+        for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
+        if e.domain == "button"
+    ]
+    assert buttons
+
+    await set_available(hass, command, False)
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert {hass.states.get(b).state for b in buttons} == {"unavailable"}
+
+    await set_available(hass, command, True)
+    assert "unavailable" not in {hass.states.get(b).state for b in buttons}
+
+    await set_available(hass, command, False)
+    assert {hass.states.get(b).state for b in buttons} == {"unavailable"}

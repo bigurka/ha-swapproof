@@ -10,7 +10,7 @@ le entità stabili: il loro `entity_id` e il `device_id` del dispositivo astratt
 Quando sostituisci l'hardware, cambi la sorgente dalle impostazioni del dispositivo astratto
 e tutto il resto continua a funzionare.
 
-Stato: **v0.9.0** (dispositivo CarRemote con QR di sincronizzazione, scritto e testato ma non ancora provato su HA reale). Provata su un HA reale: specchi, valvola con allarme, calibrazione della valvola, luce composita, eventi esposti, effetto Alba e temperatura. Cover a impulso (ex cancello e portone): scritta, testata e con migrazione dei dati, da provare dal vivo (vedi HANDOFF.md). Colore RGB: solo test.
+Stato: **v0.9.1** (corretti i pulsanti di valvola e cover che restavano grigi dopo il riavvio di HA; dispositivo CarRemote con QR di sincronizzazione, scritto e testato ma non ancora provato su HA reale). Provata su un HA reale: specchi, valvola con allarme, calibrazione della valvola, luce composita, eventi esposti, effetto Alba e temperatura. Cover a impulso (ex cancello e portone): scritta, testata e con migrazione dei dati, da provare dal vivo (vedi HANDOFF.md). Colore RGB: solo test.
 
 ## Cosa fa la v0.1
 
@@ -144,7 +144,7 @@ Oppure copia `custom_components/swapproof` in `config/custom_components/` e riav
 
 ## Test
 
-Test su un Home Assistant vero (pytest-homeassistant-custom-component), 119 test.
+Test su un Home Assistant vero (pytest-homeassistant-custom-component), 153 test.
 
 ```
 python -m venv venv
@@ -152,6 +152,8 @@ venv\Scripts\pip install pytest-homeassistant-custom-component==0.13.375
 venv\Scripts\pip install homeassistant==2026.11.1 --no-deps
 venv\Scripts\python run_tests.py -q -p no:sugar
 ```
+
+Con `--no-deps` possono mancare dipendenze nuove di HA 2026.11.1: `pip install httpx2==2.14.0 pyserial==3.5 segno==1.6.6`.
 
 `run_tests.py` importa HA prima di pytest e aggiunge gli stub Windows (`fcntl`, `resource`,
 `_clear_logger_overwrites`); il plugin 0.13.375 è fermo a HA 2026.10.4, per questo HA 2026.11.1
