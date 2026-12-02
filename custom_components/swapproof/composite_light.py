@@ -12,7 +12,9 @@ Tre modi:
 Lo stato letto e' la media (pesata) del livello delle lampade, quindi coincide con la
 percentuale chiesta. Con lo switch di alimentazione: si accende lo switch, si aspetta che le
 lampade tornino disponibili (al massimo ``power_timeout`` secondi) e poi si applica la
-luminosita'; per spegnere basta togliere corrente.
+luminosita'; per spegnere basta togliere corrente. Con ``power_off_delay`` (minuti) lo spegnimento
+spegne le lampade e toglie corrente solo dopo il ritardo: se si riaccende prima, le lampade sono
+gia' collegate e rispondono subito.
 
 Effetti (scelti dal menu "effetto" della luce):
 
@@ -30,7 +32,7 @@ import asyncio
 from collections.abc import Callable
 import contextlib
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta
 import logging
 from typing import Any
 
@@ -38,6 +40,7 @@ from homeassistant.const import ATTR_ENTITY_ID, STATE_OFF, STATE_ON, STATE_UNAVA
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_call_later, async_track_state_change_event
+from homeassistant.util import dt as dt_util
 
 from .const import (
     DEFAULT_ALERT_FLASHES,
@@ -54,6 +57,7 @@ from .const import (
     P_ALERT_FLASHES,
     P_LAMPS,
     P_LIGHT_MODE,
+    P_POWER_OFF_DELAY,
     P_POWER_SWITCH,
     P_POWER_TIMEOUT,
     P_SUNRISE_LEVEL,
@@ -152,6 +156,11 @@ class CompositeLightController:
             weights = [1.0] * count
         self.weights = weights
         self.power_timeout = float(params.get(P_POWER_TIMEOUT, 15))
+        # Ritardo (secondi) tra "tutte le lampade spente" e "tolgo corrente"; 0 = subito.
+        self.power_off_delay = max(0.0, float(params.get(P_POWER_OFF_DELAY, 0))) * 60.0
+        self.power_off_at: datetime | None = None  # quando toglie corrente (None = non programmato)
+        self._cut_unsub: CALLBACK_TYPE | None = None
+        self._restored_off_at: datetime | None = None
         self.sunrise_minutes = float(params.get(P_SUNRISE_MINUTES, DEFAULT_SUNRISE_MINUTES))
         self.sunrise_level = float(params.get(P_SUNRISE_LEVEL, DEFAULT_SUNRISE_LEVEL))
         self.sunset_minutes = float(params.get(P_SUNSET_MINUTES, DEFAULT_SUNSET_MINUTES))
@@ -190,9 +199,11 @@ class CompositeLightController:
         total = self.percent
         if total and total > 0:
             self.last_percent = total
+        self.sync_power_cut()
 
     @callback
     def async_stop(self) -> None:
+        self._cancel_power_cut()
         if self._effect_task is not None and not self._effect_task.done():
             self._effect_task.cancel()
         if self._unsub_states is not None:
@@ -252,7 +263,77 @@ class CompositeLightController:
         if self._ready is not None and not self._ready.done() and self._lamps_ready():
             self._ready.set_result(True)
         self._stop_effect_if_power_lost()
+        self.sync_power_cut()
         self._notify()
+
+    # ------------------------------------------------------------------
+    # Ritardo prima di togliere corrente
+    # ------------------------------------------------------------------
+    @callback
+    def _cancel_power_cut(self) -> None:
+        if self._cut_unsub is not None:
+            self._cut_unsub()
+            self._cut_unsub = None
+        self.power_off_at = None
+
+    def _lamps_all_off(self) -> bool:
+        """Tutte le lampade rispondono e sono spente (una non disponibile o sconosciuta no)."""
+        return all(self._state(i) == STATE_OFF for i in self._lamp_ids if i)
+
+    @callback
+    def sync_power_cut(self) -> None:
+        """Con il ritardo: corrente data e lampade tutte spente = programma il taglio; altrimenti lo annulla.
+
+        Non fa nulla mentre un comando o un effetto e' in corso: lo richiama chi finisce.
+        """
+        if self.power_off_delay <= 0 or not self._switch_id:
+            self._cancel_power_cut()
+            return
+        task = self._effect_task
+        if self._busy or self.powering or (task is not None and not task.done()):
+            return
+        if self._state(self._switch_id) != STATE_ON:
+            self._cancel_power_cut()
+            return
+        if not self._lamps_all_off():
+            if any(self._state(i) == STATE_ON for i in self._lamp_ids if i):
+                self._restored_off_at = None  # qualcuno l'ha accesa: il vecchio orario non vale piu'
+            self._cancel_power_cut()
+            return
+        if self._cut_unsub is not None:
+            return
+        delay = self.power_off_delay
+        if self._restored_off_at is not None:  # dopo un riavvio: il tempo gia' passato conta
+            delay = max(0.0, (self._restored_off_at - dt_util.utcnow()).total_seconds())
+            self._restored_off_at = None
+        self.power_off_at = dt_util.utcnow() + timedelta(seconds=delay)
+        self._cut_unsub = async_call_later(self.hass, delay, self._power_cut_due)
+
+    @callback
+    def restore_power_cut(self, value: Any) -> None:
+        """Dopo un riavvio riprende l'orario in cui si doveva togliere corrente."""
+        parsed = dt_util.parse_datetime(value) if isinstance(value, str) else None
+        if parsed is None:
+            return
+        self._restored_off_at = dt_util.as_utc(parsed)
+        self.sync_power_cut()
+
+    @callback
+    def _power_cut_due(self, _now: Any) -> None:
+        self._cut_unsub = None
+        self.hass.async_create_task(self._cut_power())
+
+    async def _cut_power(self) -> None:
+        async with self._lock:
+            self.power_off_at = None
+            if (
+                self.power_off_delay > 0
+                and self._switch_id
+                and self._state(self._switch_id) == STATE_ON
+                and self._lamps_all_off()
+            ):
+                await self._call("switch", "turn_off", {ATTR_ENTITY_ID: self._switch_id})
+            self._notify()
 
     @callback
     def _stop_effect_if_power_lost(self) -> None:
@@ -490,6 +571,7 @@ class CompositeLightController:
         Ritorna True se ha dato corrente: le lampade ripartono dal loro colore di default, quindi
         va rimesso quello ricordato.
         """
+        self._cancel_power_cut()
         if self._switch_id and self._state(self._switch_id) != STATE_ON:
             self.powering = True
             self._notify()
@@ -499,10 +581,12 @@ class CompositeLightController:
         return False
 
     async def _off(self) -> None:
-        """Spegne (lucchetto gia' preso): toglie corrente, o spegne le lampade se non c'e' lo switch."""
-        if self._switch_id:
+        """Spegne (lucchetto gia' preso): toglie corrente, o spegne le lampade se non c'e' lo switch
+        (o se c'e' il ritardo prima di togliere corrente)."""
+        if self._switch_id and self.power_off_delay <= 0:
             await self._call("switch", "turn_off", {ATTR_ENTITY_ID: self._switch_id})
             return
+        # Senza switch, o con il ritardo: si spengono le lampade (la corrente la toglie sync_power_cut).
         calls = []
         for entity_id in self._lamp_ids:
             if entity_id and self._state(entity_id) not in (STATE_OFF, STATE_UNAVAILABLE, None):
@@ -579,6 +663,7 @@ class CompositeLightController:
                 await self._off()
             finally:
                 self._busy = False
+                self.sync_power_cut()
                 self._notify()
 
     # ------------------------------------------------------------------
@@ -604,6 +689,7 @@ class CompositeLightController:
         self.powering = False
         self._freeze_last = False
         self._ending = False
+        self.sync_power_cut()
         self._notify()
 
     async def async_start_effect(self, effect: str, percent: float | None = None) -> None:

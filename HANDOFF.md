@@ -355,3 +355,12 @@ Sincronizza nell'app; gli ID si vedono nell'area collegata del dispositivo per 1
   `unavailable` se il rele' di comando arrivava dopo l'avvio di HA. `TimedButton` e `CalibrationButton` non ascoltavano il
   controller. Corretto in `button.py`; test `test_recipe_buttons_follow_command_that_arrives_late` (gate e valvola). 153 test OK.
 - Venv di prova ricreato (la pulizia dei temporanei aveva svuotato i vecchi): servono anche `httpx2==2.14.0` e `pyserial==3.5`.
+
+## 0.9.2 (2026-12-02): ritardo prima di togliere corrente
+- Richiesta di Marco: dove un relè alimenta una lampada smart, la riconnessione e' lenta, quindi un timeout prima di aprire il relè.
+  Impostazione `power_off_delay` della luce composita, **in minuti** (0 = subito, come prima; max 1440; Marco pensa a valori come 500).
+- Con ritardo e switch: lo spegnimento spegne le lampade e la luce risulta spenta subito; il relè si apre dopo il ritardo
+  (`CompositeLightController.sync_power_cut`, timer con `async_call_later`). Riaccendere prima annulla il taglio e non c'e' attesa
+  di riconnessione. Lampada accesa a mano = nessun taglio. Vale anche per Tramonto/Avviso (fine effetto).
+- Orario del taglio nell'attributo `power_off_at` della luce, riletto al riavvio di HA (se gia' scaduto taglia subito).
+- 159 test OK (6 nuovi); controllato che falliscono con il ritardo azzerato.

@@ -113,6 +113,7 @@ class CompositeLight(RestoreEntity, LightEntity):
         # Senza corrente le lampade non dicono cosa sanno fare: si riparte dall'ultimo stato.
         if (last := await self.async_get_last_state()) is not None:
             self._controller.restore_capabilities(last.attributes)
+            self._controller.restore_power_cut(last.attributes.get("power_off_at"))
         self.async_on_remove(self._controller.add_listener(self.async_write_ha_state))
 
     @property
@@ -176,10 +177,13 @@ class CompositeLight(RestoreEntity, LightEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        return {
+        attributes: dict[str, Any] = {
             "mode": self._controller.mode,
             "lamp_levels": [round(level) for level in self._controller.levels],
         }
+        if self._controller.power_off_at is not None:
+            attributes["power_off_at"] = self._controller.power_off_at.isoformat()
+        return attributes
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         brightness = kwargs.get(ATTR_BRIGHTNESS)

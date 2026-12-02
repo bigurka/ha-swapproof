@@ -2979,3 +2979,131 @@ async def test_recipe_buttons_follow_command_that_arrives_late(
 
     await set_available(hass, command, False)
     assert {hass.states.get(b).state for b in buttons} == {"unavailable"}
+
+async def jump(hass: HomeAssistant, freezer, seconds: float) -> None:
+    """Salta avanti nel tempo (anche di minuti) e lascia lavorare HA."""
+    freezer.tick(timedelta(seconds=seconds))
+    async_fire_time_changed(hass)
+    await settle(hass)
+    await hass.async_block_till_done()
+
+
+async def make_delayed_light(hass: HomeAssistant, hw, **extra: Any):
+    lights = await make_lights(hass, hw, 2)
+    power = phys(hw, "old", "switch")
+    entry = await make_effect_entry(hass, lights, power_switch=power, **extra)
+    return lights, power, entry, composite_id(hass, entry)
+
+
+async def test_power_off_delay_keeps_power_then_cuts(hass: HomeAssistant, hw, freezer) -> None:
+    lights, power, _, eid = await make_delayed_light(hass, hw, power_off_delay=5)
+    await light_call(hass, "turn_on", eid, brightness_pct=40)
+    assert hass.states.get(power).state == "on" and lamp_pcts(lights) == [40, 40]
+
+    await light_call(hass, "turn_off", eid)
+    await settle(hass)
+    assert hass.states.get(eid).state == "off"  # per chi guarda e' spenta subito
+    assert lamp_pcts(lights) == [0, 0]
+    assert hass.states.get(power).state == "on"  # ma la corrente c'e' ancora
+    assert "power_off_at" in hass.states.get(eid).attributes
+
+    await jump(hass, freezer, 240)
+    assert hass.states.get(power).state == "on"
+    await jump(hass, freezer, 61)
+    assert hass.states.get(power).state == "off"
+    assert "power_off_at" not in hass.states.get(eid).attributes
+
+
+async def test_turning_on_during_the_delay_keeps_power_and_restarts_the_count(
+    hass: HomeAssistant, hw, freezer
+) -> None:
+    lights, power, _, eid = await make_delayed_light(hass, hw, power_off_delay=5)
+    await light_call(hass, "turn_on", eid, brightness_pct=40)
+    await light_call(hass, "turn_off", eid)
+    await jump(hass, freezer, 120)
+    changed = hass.states.get(power).last_changed
+
+    await light_call(hass, "turn_on", eid)  # prima che scada: le lampade rispondono subito
+    assert lamp_pcts(lights) == [40, 40]
+    assert hass.states.get(power).last_changed == changed  # il rele' non e' stato toccato
+    assert "power_off_at" not in hass.states.get(eid).attributes
+    await jump(hass, freezer, 600)
+    assert hass.states.get(power).state == "on" and lamp_pcts(lights) == [40, 40]
+
+    await light_call(hass, "turn_off", eid)  # un nuovo spegnimento riparte dal ritardo intero
+    await jump(hass, freezer, 240)
+    assert hass.states.get(power).state == "on"
+    await jump(hass, freezer, 61)
+    assert hass.states.get(power).state == "off"
+
+
+async def test_lamp_lit_by_hand_during_the_delay_is_not_cut(
+    hass: HomeAssistant, hw, freezer
+) -> None:
+    lights, power, _, eid = await make_delayed_light(hass, hw, power_off_delay=5)
+    await light_call(hass, "turn_on", eid, brightness_pct=40)
+    await light_call(hass, "turn_off", eid)
+    await jump(hass, freezer, 120)
+
+    await lights[0].async_turn_on(brightness=128)  # accesa dalla sua entita', non dalla composita
+    await settle(hass)
+    await jump(hass, freezer, 400)
+    assert hass.states.get(power).state == "on"  # non si taglia la corrente a una lampada accesa
+
+    await lights[0].async_turn_off()
+    await settle(hass)
+    await jump(hass, freezer, 240)
+    assert hass.states.get(power).state == "on"
+    await jump(hass, freezer, 61)
+    assert hass.states.get(power).state == "off"
+
+
+async def test_power_cut_time_survives_a_restart(hass: HomeAssistant, hw, freezer) -> None:
+    _, power, entry, eid = await make_delayed_light(hass, hw, power_off_delay=500)
+    await light_call(hass, "turn_on", eid, brightness_pct=40)
+    await light_call(hass, "turn_off", eid)
+    await settle(hass)
+    controller = hass.data[DOMAIN][entry.entry_id]["c1"]
+    assert hass.states.get(power).state == "on" and controller.power_off_at is not None
+    deadline = hass.states.get(eid).attributes["power_off_at"]
+    assert dt_util.parse_datetime(deadline) > dt_util.utcnow() + timedelta(minutes=499)
+
+    # Riavvio: il timer si perde, l'orario salvato dice che era gia' scaduto.
+    controller._cancel_power_cut()
+    controller.restore_power_cut((dt_util.utcnow() - timedelta(minutes=1)).isoformat())
+    await jump(hass, freezer, 1)
+    assert hass.states.get(power).state == "off"
+
+
+async def test_alert_with_delay_leaves_power_on_until_the_delay_ends(
+    hass: HomeAssistant, hw, freezer
+) -> None:
+    lights, power, _, eid = await make_delayed_light(hass, hw, power_off_delay=2, alert_flashes=1)
+    await light_call(hass, "turn_on", eid, effect="Avviso")
+    await settle(hass)
+    await run_clock(hass, freezer, 3)
+    assert [kind for kind, _ in lights[0].calls] == ["on", "off"]
+    assert hass.states.get(power).state == "on"  # niente taglio subito
+    await jump(hass, freezer, 125)
+    assert hass.states.get(power).state == "off"
+
+
+async def test_light_flow_accepts_power_off_delay_in_minutes(hass: HomeAssistant, hw) -> None:
+    lights = await make_lights(hass, hw, 2)
+    ids = [lamp.entity_id for lamp in lights]
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"name": "Salotto", "recipe": "light_composite"}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "light_mode": "uniform",
+            "lamps": ids,
+            "power_switch": phys(hw, "old", "switch"),
+            "power_off_delay": 500,
+            "hide": False,
+        },
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].data["recipes"][0]["params"]["power_off_delay"] == 500.0

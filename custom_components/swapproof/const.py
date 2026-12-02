@@ -67,6 +67,7 @@ P_POWER_SWITCH = "power_switch"  # switch di alimentazione (facoltativo)
 P_LAMPS = "lamps"  # elenco delle lampade (ID interni del registro)
 P_WEIGHTS = "weights"  # peso di ogni lampada (facoltativo, default tutte uguali)
 P_POWER_TIMEOUT = "power_timeout"  # secondi di attesa che le lampade tornino disponibili
+P_POWER_OFF_DELAY = "power_off_delay"  # minuti prima di togliere corrente dopo lo spegnimento (0 = subito)
 LIGHT_UNIFORM = "uniform"  # stessa percentuale su tutte le lampade
 LIGHT_CASCADE = "cascade"  # la percentuale e' sul totale: le lampade si accendono una dopo l'altra
 LIGHT_STEPS = "steps"  # lampade on/off: ogni lampada e' un gradino

@@ -49,6 +49,7 @@ from .const import (
     P_LIGHT_MODE,
     P_OPEN_SENSOR,
     P_POWER_SWITCH,
+    P_POWER_OFF_DELAY,
     P_POWER_TIMEOUT,
     P_SUNRISE_LEVEL,
     P_SUNRISE_MINUTES,
@@ -239,6 +240,9 @@ def _light_schema(
     fields[vol.Required(P_POWER_TIMEOUT, default=params.get(P_POWER_TIMEOUT, 15))] = _time_selector(
         minimum=0, maximum=120
     )
+    fields[vol.Required(P_POWER_OFF_DELAY, default=params.get(P_POWER_OFF_DELAY, 0))] = (
+        _minutes_selector(minimum=0, maximum=1440)
+    )
     fields[
         vol.Required(
             P_SUNRISE_MINUTES, default=params.get(P_SUNRISE_MINUTES, DEFAULT_SUNRISE_MINUTES)
@@ -279,6 +283,7 @@ def _light_params(hass, user_input: dict[str, Any]) -> dict[str, Any]:
         P_LIGHT_MODE: user_input.get(P_LIGHT_MODE, LIGHT_UNIFORM),
         P_LAMPS: [source_for(hass, eid) for eid in user_input.get(P_LAMPS, [])],
         P_POWER_TIMEOUT: float(user_input.get(P_POWER_TIMEOUT, 15)),
+        P_POWER_OFF_DELAY: float(user_input.get(P_POWER_OFF_DELAY, 0)),
         P_SUNRISE_MINUTES: float(user_input.get(P_SUNRISE_MINUTES, DEFAULT_SUNRISE_MINUTES)),
         P_SUNRISE_LEVEL: float(user_input.get(P_SUNRISE_LEVEL, DEFAULT_SUNRISE_LEVEL)),
         P_SUNSET_MINUTES: float(user_input.get(P_SUNSET_MINUTES, DEFAULT_SUNSET_MINUTES)),
@@ -325,11 +330,11 @@ def _time_selector(*, minimum: float = 1, maximum: float = 600, step: float = 1)
     )
 
 
-def _minutes_selector() -> Any:
+def _minutes_selector(*, minimum: float = 1, maximum: float = 120) -> Any:
     return selector.NumberSelector(
         selector.NumberSelectorConfig(
-            min=1,
-            max=120,
+            min=minimum,
+            max=maximum,
             step=1,
             unit_of_measurement="min",
             mode=selector.NumberSelectorMode.BOX,

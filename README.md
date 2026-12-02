@@ -10,7 +10,7 @@ le entità stabili: il loro `entity_id` e il `device_id` del dispositivo astratt
 Quando sostituisci l'hardware, cambi la sorgente dalle impostazioni del dispositivo astratto
 e tutto il resto continua a funzionare.
 
-Stato: **v0.9.1** (corretti i pulsanti di valvola e cover che restavano grigi dopo il riavvio di HA; dispositivo CarRemote con QR di sincronizzazione, scritto e testato ma non ancora provato su HA reale). Provata su un HA reale: specchi, valvola con allarme, calibrazione della valvola, luce composita, eventi esposti, effetto Alba e temperatura. Cover a impulso (ex cancello e portone): scritta, testata e con migrazione dei dati, da provare dal vivo (vedi HANDOFF.md). Colore RGB: solo test.
+Stato: **v0.9.2** (ritardo prima di togliere corrente alla luce composita; v0.9.1: pulsanti di valvola e cover non più grigi dopo il riavvio di HA; dispositivo CarRemote con QR di sincronizzazione, scritto e testato ma non ancora provato su HA reale). Provata su un HA reale: specchi, valvola con allarme, calibrazione della valvola, luce composita, eventi esposti, effetto Alba e temperatura. Cover a impulso (ex cancello e portone): scritta, testata e con migrazione dei dati, da provare dal vivo (vedi HANDOFF.md). Colore RGB: solo test.
 
 ## Cosa fa la v0.1
 
@@ -67,6 +67,11 @@ Una sola `light` che comanda più lampade, con un eventuale switch di alimentazi
 - **Pesi** facoltativi per lampade di potenza diversa (es. `1 1 2`).
 - **Switch di alimentazione**: all'accensione dà corrente, aspetta che le lampade tornino
   disponibili (massimo 15 s) e poi applica la luminosità; per spegnere toglie corrente.
+- **Ritardo prima di togliere corrente** (v0.9.2, minuti, 0 = subito come prima): spegnendo, la luce risulta subito
+  spenta e le lampade si spengono, ma il relè resta chiuso per il ritardo. Se riaccendi prima, le lampade sono già
+  collegate e rispondono subito, senza aspettare che si riconnettano. L'orario del taglio è nell'attributo
+  `power_off_at` della luce e si ricorda anche se HA si riavvia nel frattempo. Una lampada accesa a mano nel
+  frattempo non perde la corrente.
 - La luce ricorda l'ultima luminosità; lo stato letto segue anche le lampade cambiate a mano.
 - Le lampade dimmerabili ricevono percentuali intere, mai sotto l'1% se devono restare accese.
 
@@ -144,7 +149,7 @@ Oppure copia `custom_components/swapproof` in `config/custom_components/` e riav
 
 ## Test
 
-Test su un Home Assistant vero (pytest-homeassistant-custom-component), 153 test.
+Test su un Home Assistant vero (pytest-homeassistant-custom-component), 159 test.
 
 ```
 python -m venv venv
